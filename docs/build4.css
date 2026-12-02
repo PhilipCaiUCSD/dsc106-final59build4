@@ -178,3 +178,8 @@ footer ul.credits li b { color: #c3d0e3; }
 .race-value { font-size: 12px; fill: #46464b; font-variant-numeric: tabular-nums; }
 .race-year { font-family: var(--display); font-size: 64px; font-weight: 800; opacity: .9; }
 .race-count { font-size: 13px; fill: var(--muted); font-weight: 600; }
+/* Part 1 sits on the same plain page background as every other part (no beige band). */
+#spread, #medals { --bg: #fafaf8; background: none; box-shadow: none; clip-path: none; }
+#spread .guess, #medals .guess, #spread .story-caption, #medals .story-caption, #wincountry .panel { background: #fff; }
+.subviz, .chart-title { border-top-color: var(--line); }
+.country-label { stroke: #fafaf8; }

@@ -1,6 +1,6 @@
 import * as d3 from 'https://cdn.jsdelivr.net/npm/d3@7.9.0/+esm';
-import { SEASON_COLOR, W, annotate, drawY, fmtInt, fmtPct, frame, hideTip, showTip } from './common.js?v=20261202q';
-import { celebrate } from './decor.js?v=20261202q';
+import { SEASON_COLOR, W, annotate, drawY, fmtInt, fmtPct, frame, hideTip, showTip } from './common.js?v=20261202r';
+import { celebrate } from './decor.js?v=20261202r';
 
 // Guess-then-reveal interactions. Each one asks the reader to commit to a guess before the data
 // is shown, then records the guess so the takeaways can compare it with what really happened.
