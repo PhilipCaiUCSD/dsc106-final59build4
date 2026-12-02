@@ -7,9 +7,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap">
-  <link rel="stylesheet" href="style.css?v=20261202j">
-  <link rel="stylesheet" href="decor.css?v=20261202j">
-  <link rel="stylesheet" href="build4.css?v=20261202j">
+  <link rel="stylesheet" href="style.css?v=20261202k">
+  <link rel="stylesheet" href="decor.css?v=20261202k">
+  <link rel="stylesheet" href="build4.css?v=20261202k">
 </head>
 <body>
   <nav class="topbar" id="topbar" aria-label="Chapters">
@@ -136,10 +136,10 @@
         </div>
         <p class="result" id="boycott-result" hidden></p>
       </div>
-      <h3 class="chart-title">Every country's medals since 1896</h3>
+      <h3 class="chart-title">Every country's medals since 1896<sup class="fn"><a href="#fn1" id="fnref1" aria-label="Footnote 1">*1</a></sup></h3>
       <p class="story">Follow any country through 120 years of medal tables. Start from a story, or build your own view:</p>
       <ul class="how-to">
-        <li><b>Countries:</b> type a name in the search box to add a line (up to eight at once); click a name below the controls to remove it.</li>
+        <li><b>Countries:</b> type a name in the search box to add a line (up to eight at once); click a name below the controls to remove it.<sup class="fn"><a href="#fn2" id="fnref2" aria-label="Footnote 2">*2</a></sup></li>
         <li><b>Summer or Winter</b>, and which of <b>gold, silver and bronze</b> count.</li>
         <li><b>Medals</b> counts them. <b>Share of all medals</b> adjusts for Games that handed out more: Rio gave out more
           than twice as many as Antwerp did in 1920. <b>Change since…</b> measures every country against the same Games
@@ -190,7 +190,7 @@
         <h3>Small Countries, Big Winners</h3>
         <p class="story">In the Summer Games, a big population is a big advantage. The Winter Games reward a different
           kind of optimization: snow, mountains, and decades spent building a few sports. Norway, with fewer than
-          5 million people, won <b>137</b> Winter medals from 1994 to 2014, close to the <b>150</b> won by the United States
+          5 million people<sup class="fn"><a href="#fn3" id="fnref3" aria-label="Footnote 3">*3</a></sup>, won <b>137</b> Winter medals from 1994 to 2014, close to the <b>150</b> won by the United States
           with 63 times as many people: that is 28 medals per million Norwegians against half a medal per million Americans. Austria, with 8 million, won 99, more than Italy (67) or France (59), each with about seven times as many people. Each flag is one
           country; switch to the Summer Games to see the same countries look ordinary, or find your own country.</p>
         <div class="controls">
@@ -222,7 +222,7 @@
           country, placed by how many entries it has sent and how often they won; drag the window under the chart
           to pick the years. Individual events are shown
           first; tick team events to add relays, doubles, boats and team games, where every member of a winning team
-          counts as a winning entry.</p>
+          counts as a winning entry.<sup class="fn"><a href="#fn4" id="fnref4" aria-label="Footnote 4">*4</a></sup></p>
         <div class="controls">
           <div class="seg" role="group" aria-label="Athletes">
             <button data-wx="all" class="on">Everyone</button>
@@ -335,13 +335,13 @@
         </form>
         <p class="fit-range" id="fit-range"></p>
         <div class="characters">
-          <span class="label">Or try a character:</span>
+          <span class="label">Or try a character:<sup class="fn"><a href="#fn5" id="fnref5" aria-label="Footnote 5">*5</a></sup></span>
           <div id="char-list" class="char-list"></div>
         </div>
         <p class="result" id="fit-result" hidden></p>
       </div>
       <div id="body-gate">
-        <p class="story">Each grey dot is one athlete since 1960; the coloured dots are the sport you pick, and the star
+        <p class="story">Each grey dot is one athlete since 1960<sup class="fn"><a href="#fn6" id="fnref6" aria-label="Footnote 6">*6</a></sup>; the coloured dots are the sport you pick, and the star
           is you (or your character).</p>
         <div class="controls">
           <span class="label">Try:</span>
@@ -375,7 +375,7 @@
     <section class="viz" id="ages" data-num="04">
       <p class="part">Part 4 · Ages</p>
       <h2>How old is an Olympian?</h2>
-      <p class="story">Careers were optimized too. For most of the 20th century the Games got younger. The average Summer Olympian was almost 28 in
+      <p class="story">Careers were optimized too. For most of the 20th century the Games got younger.<sup class="fn"><a href="#fn7" id="fnref7" aria-label="Footnote 7">*7</a></sup> The average Summer Olympian was almost 28 in
         1920 and under 24&frac12; by 1980. Then the trend turned: once professionals were let in from 1988, athletes could
         make a living from sport and stay in it longer. By Rio the average was back above 26. Some sports swung much
         further: women gymnasts averaged just 16 in 1980, while archers went from their late 30s to their mid 20s.</p>
@@ -411,7 +411,7 @@
         since 1896 (one athlete in one event) and asks how often it ended with a medal, grouped by height, weight, build
         or age: medal-winning entries divided by all entries. (Part 1 does the same for countries.) A flat line means the trait doesn't matter. A steep one shows what a sport has been selecting for.
         Individual events are shown first; tick team events to add relays, doubles, boats and team games, where every
-        member of a winning team counts as a winning entry.</p>
+        member of a winning team counts as a winning entry.<sup class="fn"><a href="#fn4" id="fnref4b" aria-label="Footnote 4">*4</a></sup></p>
       <div class="controls">
         <span class="label">Try:</span>
         <div class="seg wrap" role="group" aria-label="Winrate scenarios">
@@ -539,23 +539,39 @@
 
   </main>
 
-  <footer><p>
-    Data: <a href="https://www.kaggle.com/datasets/heesoo37/120-years-of-olympic-history-athletes-and-results">120 years of Olympic history: athletes and results</a> (Kaggle, scraped from sports-reference.com).
-    The 1906 Intercalated Games are excluded because the IOC does not recognise them.
-    Countries that no longer exist (the Soviet Union, East and West Germany, the 1992 Unified Team) keep their own lines.
-    Ages exclude the 1912-1948 art competitions, whose entrants were often in their 60s and 70s.
-    Heights and weights are sparse before 1960, so the scatter plot starts in 1960 and the height trends only show Games with at least 10 measured athletes.
-    Populations: <a href="https://data.worldbank.org/indicator/SP.POP.TOTL">World Bank</a>, 2010 (Taiwan: its statistics office).
-    Flags: <a href="https://flagcdn.com">flagcdn.com</a> (public domain). Takeaways podium photo (Sochi 2014): via TIME. Characters' heights and weights are approximate, from commonly listed figures for the characters or the actors who play them.
-    Winrates count every entry since 1896. Team events are those where one medal goes to several athletes of the same country; each member counts as a winning entry.
-  </p></footer>
+  <footer>
+    <div class="footer-cols">
+      <section aria-labelledby="footnotes-h">
+        <h2 id="footnotes-h">Footnotes</h2>
+        <ol class="footnotes">
+          <li id="fn1"><b>*1</b> The 1906 Intercalated Games are left out of every count, because the IOC does not recognise them. <a href="#fnref1" class="fn-back" aria-label="Back to the text">↩</a></li>
+          <li id="fn2"><b>*2</b> Countries that no longer exist (the Soviet Union, East and West Germany, the 1992 Unified Team) keep their own lines rather than being merged into today's countries. <a href="#fnref2" class="fn-back" aria-label="Back to the text">↩</a></li>
+          <li id="fn3"><b>*3</b> Populations are World Bank figures for 2010; Taiwan, which the World Bank does not list, uses its statistics office's 2010 estimate. <a href="#fnref3" class="fn-back" aria-label="Back to the text">↩</a></li>
+          <li id="fn4"><b>*4</b> An entry is one athlete in one event at one Games, counted since 1896 (art competitions excluded). Team events are those where one medal goes to several athletes of the same country (relays, doubles, pairs, boats, team games); every member of the team counts as a winning entry. <a href="#fnref4" class="fn-back" aria-label="Back to the text">↩</a> <a href="#fnref4b" class="fn-back" aria-label="Back to the text">↩</a></li>
+          <li id="fn5"><b>*5</b> Characters' heights and weights are approximate, from commonly listed figures for the characters or the actors who play them. Only characters inside the range of Olympic heights and weights in the data are offered. <a href="#fnref5" class="fn-back" aria-label="Back to the text">↩</a></li>
+          <li id="fn6"><b>*6</b> Heights and weights are sparse before 1960, so the scatter plot starts in 1960, and the height trends only show Games with at least 10 measured athletes. <a href="#fnref6" class="fn-back" aria-label="Back to the text">↩</a></li>
+          <li id="fn7"><b>*7</b> Ages exclude the 1912–1948 art competitions, whose entrants were often in their 60s and 70s. <a href="#fnref7" class="fn-back" aria-label="Back to the text">↩</a></li>
+        </ol>
+      </section>
+      <section aria-labelledby="credits-h">
+        <h2 id="credits-h">Credits</h2>
+        <ul class="credits">
+          <li><b>Data:</b> <a href="https://www.kaggle.com/datasets/heesoo37/120-years-of-olympic-history-athletes-and-results">120 years of Olympic history: athletes and results</a> (Kaggle, scraped from sports-reference.com).</li>
+          <li><b>Population:</b> <a href="https://data.worldbank.org/indicator/SP.POP.TOTL">World Bank, SP.POP.TOTL</a>.</li>
+          <li><b>Flags:</b> <a href="https://flagcdn.com">flagcdn.com</a> (public domain). Flags of former countries from <a href="https://commons.wikimedia.org/">Wikimedia Commons</a>, public domain except the flag of Malaya (CC BY-SA 2.5).</li>
+          <li><b>Photos:</b> Athens 1896, Hulton Archive/Getty Images via NBC Chicago; Rio 2016, Los Angeles Times; Moscow 1980, Vladimir Rodionov / RIA Novosti archive (CC BY-SA 3.0, Wikimedia Commons); Charlotte Cooper and Spyridon Louis, public domain (Wikimedia Commons); Rio 2016 fireworks, Olympics.com; Sochi 2014 podium, via TIME.</li>
+          <li><b>Built with</b> <a href="https://d3js.org">D3</a> for DSC 106 by Team 59: Philip Cai, Vidit Batta and Rayaan Ahmed.</li>
+        </ul>
+      </section>
+    </div>
+  </footer>
 
   <div id="tooltip" hidden></div>
 
-  <script type="module" src="decor.js?v=20261202j"></script>
-  <script type="module" src="main.js?v=20261202j"></script>
-  <script type="module" src="ages.js?v=20261202j"></script>
-  <script type="module" src="winter.js?v=20261202j"></script>
-  <script type="module" src="winrate.js?v=20261202j"></script>
+  <script type="module" src="decor.js?v=20261202k"></script>
+  <script type="module" src="main.js?v=20261202k"></script>
+  <script type="module" src="ages.js?v=20261202k"></script>
+  <script type="module" src="winter.js?v=20261202k"></script>
+  <script type="module" src="winrate.js?v=20261202k"></script>
 </body>
 </html>

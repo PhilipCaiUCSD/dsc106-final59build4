@@ -141,3 +141,16 @@ table.perf td.n { color: var(--muted); font-size: 12px; font-variant-numeric: ta
 .timeline-label { font-size: 12px; fill: var(--ink); font-weight: 600; }
 .brush .selection { fill: var(--accent); fill-opacity: .12; stroke: var(--accent); stroke-width: 1.5; }
 .brush .handle { fill: var(--accent); fill-opacity: .55; }
+/* Footnote markers in the text, and the Footnotes / Credits footer */
+sup.fn { font-size: .68em; line-height: 0; margin-left: 1px; }
+sup.fn a { color: var(--accent); text-decoration: none; font-weight: 700; }
+sup.fn a:hover { text-decoration: underline; }
+footer .footer-cols { max-width: 948px; margin: 0 auto; display: grid; grid-template-columns: 1.3fr 1fr; gap: 32px; }
+footer h2 { font-size: 16px; color: #e3eaf5; margin: 0 0 8px; letter-spacing: .02em; }
+footer ol.footnotes, footer ul.credits { margin: 0; padding: 0; list-style: none; }
+footer ol.footnotes li, footer ul.credits li { margin: 0 0 8px; line-height: 1.5; }
+footer ol.footnotes li b { color: var(--gold-hi); margin-right: 4px; }
+footer ol.footnotes li:target { background: rgba(242,210,92,.12); border-radius: 4px; }
+footer ul.credits li b { color: #c3d0e3; }
+.fn-back { text-decoration: none; margin-left: 2px; }
+@media (max-width: 760px) { footer .footer-cols { grid-template-columns: 1fr; } }
