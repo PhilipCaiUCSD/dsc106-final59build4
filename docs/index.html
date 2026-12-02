@@ -7,9 +7,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap">
-  <link rel="stylesheet" href="style.css?v=20261202m">
-  <link rel="stylesheet" href="decor.css?v=20261202m">
-  <link rel="stylesheet" href="build4.css?v=20261202m">
+  <link rel="stylesheet" href="style.css?v=20261202n">
+  <link rel="stylesheet" href="decor.css?v=20261202n">
+  <link rel="stylesheet" href="build4.css?v=20261202n">
 </head>
 <body>
   <nav class="topbar" id="topbar" aria-label="Chapters">
@@ -300,6 +300,29 @@
         </div>
       </div>
       <div class="chart" id="growth-chart"></div>
+
+      <div class="subviz" id="race">
+        <h3>Who sends the most?</h3>
+        <p class="story">Press Play to watch the ten countries with the most entries at every Games.<sup class="fn"><a href="#fn4" id="fnref4c" aria-label="Footnote 4">*4</a></sup>
+          At each of the first seven Games the host sent the most, often by a huge margin: France entered 1,071 in
+          1900, seven times as many as anyone else. From the 1950s the United States and the Soviet Union usually lead,
+          and since 1984 the United States has topped every Summer Games except Sydney 2000, where host Australia led.
+          Meanwhile the counter in the corner shows the field growing from 12 countries in 1896 to 207 in Rio.</p>
+        <div class="controls">
+          <button type="button" id="race-play" class="play-btn">▶ Play</button>
+          <input type="range" id="race-frame" min="0" max="28" step="1" value="0" aria-label="Games">
+          <div class="seg" role="group" aria-label="Season for the race">
+            <button data-rseason="Summer" class="on">Summer</button>
+            <button data-rseason="Winter">Winter</button>
+          </div>
+          <div class="seg" role="group" aria-label="Measure for the race">
+            <button data-rmeasure="entries" class="on">Entries</button>
+            <button data-rmeasure="athletes">Athletes</button>
+          </div>
+        </div>
+        <div class="chart" id="race-chart"></div>
+        <p class="readout" id="race-readout"></p>
+      </div>
     </section>
 
     <section class="viz" id="bodies" data-num="03">
@@ -549,7 +572,7 @@
           <li id="fn1"><b>*1</b> The 1906 Intercalated Games are left out of every count, because the IOC does not recognise them. <a href="#fnref1" class="fn-back" aria-label="Back to the text">↩</a></li>
           <li id="fn2"><b>*2</b> Countries that no longer exist (the Soviet Union, East and West Germany, the 1992 Unified Team) keep their own lines rather than being merged into today's countries. <a href="#fnref2" class="fn-back" aria-label="Back to the text">↩</a></li>
           <li id="fn3"><b>*3</b> Populations are World Bank figures for 2010; Taiwan, which the World Bank does not list, uses its statistics office's 2010 estimate. <a href="#fnref3" class="fn-back" aria-label="Back to the text">↩</a></li>
-          <li id="fn4"><b>*4</b> An entry is one athlete in one event at one Games, counted since 1896 (art competitions excluded). Team events are those where one medal goes to several athletes of the same country (relays, doubles, pairs, boats, team games); every member of the team counts as a winning entry. <a href="#fnref4" class="fn-back" aria-label="Back to the text">↩</a> <a href="#fnref4b" class="fn-back" aria-label="Back to the text">↩</a></li>
+          <li id="fn4"><b>*4</b> An entry is one athlete in one event at one Games, counted since 1896 (art competitions excluded). Team events are those where one medal goes to several athletes of the same country (relays, doubles, pairs, boats, team games); every member of the team counts as a winning entry. <a href="#fnref4" class="fn-back" aria-label="Back to the text">↩</a> <a href="#fnref4b" class="fn-back" aria-label="Back to the text">↩</a> <a href="#fnref4c" class="fn-back" aria-label="Back to the text">↩</a></li>
           <li id="fn5"><b>*5</b> Characters' heights and weights are approximate, from commonly listed figures for the characters or the actors who play them. Only characters inside the range of Olympic heights and weights in the data are offered. <a href="#fnref5" class="fn-back" aria-label="Back to the text">↩</a></li>
           <li id="fn6"><b>*6</b> Heights and weights are sparse before 1960, so the scatter plot starts in 1960, and the height trends only show Games with at least 10 measured athletes. <a href="#fnref6" class="fn-back" aria-label="Back to the text">↩</a></li>
           <li id="fn7"><b>*7</b> Ages exclude the 1912–1948 art competitions, whose entrants were often in their 60s and 70s. <a href="#fnref7" class="fn-back" aria-label="Back to the text">↩</a></li>
@@ -570,10 +593,11 @@
 
   <div id="tooltip" hidden></div>
 
-  <script type="module" src="decor.js?v=20261202m"></script>
-  <script type="module" src="main.js?v=20261202m"></script>
-  <script type="module" src="ages.js?v=20261202m"></script>
-  <script type="module" src="winter.js?v=20261202m"></script>
-  <script type="module" src="winrate.js?v=20261202m"></script>
+  <script type="module" src="decor.js?v=20261202n"></script>
+  <script type="module" src="main.js?v=20261202n"></script>
+  <script type="module" src="ages.js?v=20261202n"></script>
+  <script type="module" src="winter.js?v=20261202n"></script>
+  <script type="module" src="race.js?v=20261202n"></script>
+  <script type="module" src="winrate.js?v=20261202n"></script>
 </body>
 </html>

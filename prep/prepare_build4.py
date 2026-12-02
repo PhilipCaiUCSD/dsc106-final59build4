@@ -143,3 +143,23 @@ json.dump({"games": [{"year": y, "season": s} for y, s in games],
                      for r in bc.itertuples()]},
           open("docs/data/body_years.json", "w"), separators=(",", ":"))
 print("body_years: rows", len(bm), "cells", len(bc), "games", len(games))
+
+# ---------- Participation race (Part 2): entries and athletes per country at every Games ----------
+pe = ev[ev.Sport != "Art Competitions"]
+# One entry per Games. 1956 had two host cities (equestrian events were held in Stockholm), so the
+# city shown is the one where most athletes competed.
+host = pe.drop_duplicates(["ID", "Games"]).groupby(["Year", "Season"]).City.agg(lambda c: c.mode()[0])
+games_list = [(int(y), s, c) for (y, s), c in host.items()]
+gi = {(y, s): i for i, (y, s, c) in enumerate(games_list)}
+per = (pe.groupby(["Year", "Season", "NOC"])
+       .agg(entries=("ID", "size"), athletes=("ID", "nunique")).reset_index())
+race = {
+    "games": [{"year": y, "season": s, "city": c,
+               "countries": int(pe[(pe.Year == y) & (pe.Season == s)].NOC.nunique()),
+               "athletes": int(pe[(pe.Year == y) & (pe.Season == s)].ID.nunique())} for y, s, c in games_list],
+    "rows": [[gi[(int(r.Year), r.Season)], r.NOC, int(r.entries), int(r.athletes)] for r in per.itertuples()],
+    "names": {n: names.get(n, n) for n in sorted(per.NOC.unique())},
+    "flags": {n: f for n in sorted(per.NOC.unique()) if (f := HIST.get(n) or iso2.get(n, ""))},
+}
+json.dump(race, open("docs/data/participation.json", "w"), separators=(",", ":"))
+print("participation: games", len(games_list), "rows", len(race["rows"]))

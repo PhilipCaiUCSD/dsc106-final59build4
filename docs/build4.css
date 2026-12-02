@@ -168,3 +168,13 @@ footer ul.credits li b { color: #c3d0e3; }
 .anim .track text { font-size: 12px; font-weight: 700; paint-order: stroke; stroke: #fff; stroke-width: 3px; }
 .anim .past { stroke: #fff; stroke-width: 1.2; }
 #body-window-text:empty { display: none; }
+/* Part 2 race */
+#growth .subviz { border-top-color: var(--line); margin-top: 40px; }
+#race-frame { width: 240px; }
+.race-axis line { stroke: #ececef; }
+.race-axis text { font-size: 11px; }
+.race-bar rect { opacity: .88; }
+.race-name { font-size: 13px; font-weight: 600; fill: var(--ink); }
+.race-value { font-size: 12px; fill: #46464b; font-variant-numeric: tabular-nums; }
+.race-year { font-family: var(--display); font-size: 64px; font-weight: 800; opacity: .9; }
+.race-count { font-size: 13px; fill: var(--muted); font-weight: 600; }

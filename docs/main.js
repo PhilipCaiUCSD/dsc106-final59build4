@@ -2,9 +2,9 @@
 // Part 1: how widely the medals spread, and who wins them. Part 2: who goes to the Games.
 // Part 3: body types by sport.
 import * as d3 from 'https://cdn.jsdelivr.net/npm/d3@7.9.0/+esm';
-import { H, M, MEASURES, PALETTE, SEASON_COLOR, W, annotate, cityOf, drawY, fmtInt, fmtPct, frame, hideTip, segButtons, segments, setXDomain, showTip } from './common.js?v=20261202m';
-import { GUESSES, boycottQuiz, drawItChart, medalGuess, renderScore } from './guess.js?v=20261202m';
-import { decorInit } from './decor.js?v=20261202m';
+import { H, M, MEASURES, PALETTE, SEASON_COLOR, W, annotate, cityOf, drawY, fmtInt, fmtPct, frame, hideTip, segButtons, segments, setXDomain, showTip } from './common.js?v=20261202n';
+import { GUESSES, boycottQuiz, drawItChart, medalGuess, renderScore } from './guess.js?v=20261202n';
+import { decorInit } from './decor.js?v=20261202n';
 
 // ---------------- Part 2. Who goes to the Games ----------------
 // Notes are placed on Summer Games (offsets in px from the point).
@@ -663,7 +663,7 @@ function bodyChart(bodies) {
     })
       .call(g => g.select("circle").attr("fill", d => d.color).attr("r", d => (d.key === "sport" ? 8 : 6)))
       .call(g => g.select("text").attr("fill", d => d.color).attr("x", 11).attr("dy", "0.32em").text(d => d.label))
-      .transition().duration(500)
+      .transition().duration(250)
       .attr("transform", d => `translate(${x(d.pts.at(-1).h)},${y(d.pts.at(-1).w)})`);
     animG.selectAll("circle.past").data(tracks.flatMap(t => t.pts.slice(0, -1).map((p, i) => ({ ...p, color: t.color, key: `${t.key}${i}` }))), d => d.key)
       .join("circle").attr("class", "past").attr("r", 3.6).attr("fill", d => d.color)
@@ -700,7 +700,7 @@ function bodyChart(bodies) {
       if (anim.frame >= windows().length - 1) { stopTimer(); return; }
       anim.frame += 1;
       update();
-    }, 1400);
+    }, 700);  // one window every 0.7 s
   });
   d3.select("#body-frame").on("input", function () {
     stopTimer();
