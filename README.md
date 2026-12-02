@@ -31,8 +31,8 @@ Exploring how Olympic events evolved from the 120 year data of participating ath
 - Scatter plot of every athlete since 1960 with each sport's average, a height trend per sport, and a Play
   button that steps through five Games at a time to show sports pulling away from the average body.
 - How old is an Olympian: average age per Games, overall and for any sport.
-- Which traits pay off: winrate curves by height, weight, BMI or age, with adjustable bins, a 95% interval
-  band, sport search, women vs men, preset scenarios, and a sortable sport breakdown.
+- Which traits pay off: winrate curves by height, weight, BMI or age, with adjustable bins,
+  sport search, women vs men, preset scenarios, and a sortable sport breakdown.
 
 ## Data
 

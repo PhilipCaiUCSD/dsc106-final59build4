@@ -1,9 +1,8 @@
 // Winrate (Part 1 countries, Part 3 traits): how often an entry (one athlete in one event) ended with a medal, by height,
 // weight, build, age or country, for all sports or one. Numeric traits are grouped into bins the
-// reader can resize; a shaded band shows how sure each bin's rate is, and bars underneath show how
-// many entries it rests on. Countries become a bubble chart of entries against winrate.
+// reader can resize, and bars underneath show how many entries each bin rests on. Countries become a bubble chart of entries against winrate.
 import * as d3 from 'https://cdn.jsdelivr.net/npm/d3@7.9.0/+esm';
-import { SEASON_COLOR, hideTip, segButtons, showTip } from './common.js?v=20261202s';
+import { SEASON_COLOR, hideTip, segButtons, showTip } from './common.js?v=20261202t';
 
 const [wr, rio, winterData] = await Promise.all([
   d3.json('data/winrate.json'),
@@ -273,7 +272,7 @@ function createWinrate({ root: R, prefix: P, attr, timeline = false }) {
     // Fit the x-axis to the bins that have data, so a sport's curve fills the width.
     const xs = okRows.length ? [d3.min(okRows, (r) => r.x0), d3.max(okRows, (r) => r.x1)] : a.domain;
     x.domain(xs);
-    y.domain([0, Math.min(1, (d3.max(okRows.map((r) => r.ciHi).concat(data.map((s) => s.avg))) || 0.2) * 1.08)]).nice();
+    y.domain([0, Math.min(1, (d3.max(okRows.map((r) => r.p).concat(data.map((s) => s.avg))) || 0.2) * 1.1)]).nice();
     yN.domain([0, d3.max(okRows, (r) => r.n) || 1]);
     const t = svg.transition().duration(dur);
 
@@ -288,13 +287,8 @@ function createWinrate({ root: R, prefix: P, attr, timeline = false }) {
     avgG.selectAll('g.cavg').remove();
 
     const mid = (d) => x((d.x0 + d.x1) / 2);
-    const area = d3.area().defined((d) => d.ok).x(mid).y0((d) => y(d.ciLo)).y1((d) => y(d.ciHi));
     const line = d3.line().defined((d) => d.ok).x(mid).y((d) => y(d.p));
 
-    bandG.selectAll('path.ci-band').data(data, (d) => d.series.key)
-      .join((enter) => enter.append('path').attr('class', 'ci-band').attr('opacity', 0))
-      .attr('fill', (d) => d.series.color)
-      .transition(t).attr('opacity', 1).attr('d', (d) => area(d.rows));
     lineG.selectAll('path.series').data(data, (d) => d.series.key)
       .join('path').attr('class', 'series')
       .attr('stroke', (d) => d.series.color)
@@ -352,14 +346,13 @@ function createWinrate({ root: R, prefix: P, attr, timeline = false }) {
         hoverLine.attr('x1', mid(at[0])).attr('x2', mid(at[0]));
         showTip(event, `<div class="dim">${a.name[0].toUpperCase() + a.name.slice(1)} ${rangeText(at[0])}, ${whereText()}</div>` +
           at.map((d) => `<div><span style="color:${d.series.color}">●</span> ${data.length > 1 ? d.series.label + ': ' : ''}` +
-            (d.ok ? `<b>${fmtP(d.p)}</b> won a medal <span class="dim">(likely ${fmtP(d.ciLo)}–${fmtP(d.ciHi)})</span>
+            (d.ok ? `<b>${fmtP(d.p)}</b> won a medal
               <div class="dim">${fmtN(d.m)} of ${fmtN(d.n)} entries won a medal</div>`
               : `<span class="dim">only ${fmtN(d.n)} entries, too few to show</span>`) + '</div>').join(''));
       });
 
     d3.select(`#${P}-note`).text(
       `Each point groups entries ${whereText()} by ${a.name} in steps of ${state.bins[state.attr]}${a.unit || ''}. ` +
-        'The shaded band is where the true rate likely lies (95% interval); it widens where entries are few. ' +
         `Bars along the bottom count the entries in each group; groups under ${MIN_N} entries are left off the line. Hover for details.`,
     );
 

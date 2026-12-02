@@ -2,7 +2,7 @@
 // at each Games. Bars slide to their new place on every step: newcomers rise from below the chart and
 // countries that drop out slide away, while a counter shows how many countries took part.
 import * as d3 from 'https://cdn.jsdelivr.net/npm/d3@7.9.0/+esm';
-import { SEASON_COLOR, cityOf, fmtInt, segButtons } from './common.js?v=20261202s';
+import { SEASON_COLOR, cityOf, fmtInt, segButtons } from './common.js?v=20261202t';
 
 const data = await d3.json('data/participation.json');
 
