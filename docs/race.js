@@ -2,7 +2,7 @@
 // at each Games. Bars slide to their new place on every step: newcomers rise from below the chart and
 // countries that drop out slide away, while a counter shows how many countries took part.
 import * as d3 from 'https://cdn.jsdelivr.net/npm/d3@7.9.0/+esm';
-import { SEASON_COLOR, cityOf, fmtInt, segButtons } from './common.js?v=20261202v';
+import { SEASON_COLOR, cityOf, fmtInt, segButtons } from './common.js?v=20261202x';
 
 const data = await d3.json('data/participation.json');
 
@@ -10,8 +10,7 @@ const width = 940;
 const height = 470;
 const margin = { top: 34, right: 120, bottom: 16, left: 210 };
 const TOP = 10;
-const STEP = 1800;        // ms per Games while playing
-const STEP_EARLY = 3000;  // slower before 1950, when the order changes most and the field is new
+const STEP = 1800;  // ms per Games while playing: half moving, half still
 const K = 8;        // in-between steps per Games, so overtakes happen gradually rather than all at once
 const state = { season: 'Summer', measure: 'entries', frame: 0, timer: null };
 
@@ -113,13 +112,13 @@ function play() {
   d3.select('#race-play').text('❚❚ Pause');
   let k = 0;  // step between the current Games and the next
   // Each Games gets one interval: the bars move during the first half (K small steps), then hold
-  // still for the second half so the reader can take in the new order. Games before 1950 get longer.
+  // still for the second half so the reader can take in the new order.
   const tick = () => {
     const games = gamesOf();
     if (state.frame >= games.length - 1) { stop(); return; }
     k += 1;
     const a = games[state.frame], b = games[state.frame + 1];
-    const per = b.year < 1950 ? STEP_EARLY : STEP;
+    const per = STEP;
     const step = (per * 0.5) / K;
     if (k >= K) {
       k = 0; state.frame += 1;
