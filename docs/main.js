@@ -119,13 +119,13 @@ function annotate(f, notes, delay = 350) {
   f.ann.interrupt().attr("opacity", 0).transition().delay(delay).duration(250).attr("opacity", 1);
 }
 
-Promise.all([d3.json("data/games.json"), d3.json("data/medals.json"), d3.json("data/bodies.json")])
-  .then(([games, medals, bodies]) => {
+Promise.all([d3.json("data/games.json"), d3.json("data/medals.json"), d3.json("data/bodies.json"), d3.json("data/rio.json")])
+  .then(([games, medals, bodies, rio]) => {
     // Decoration is optional: never let it stop the charts from drawing.
     try { if (typeof decorInit === "function") decorInit(games); } catch (err) { console.error("decor:", err); }
     drawItChart(games);
     growthChart(games);
-    medalGuess(games);
+    medalGuess(games, rio);
     spreadChart(games);
     medalChart(medals, games);
     boycottQuiz(medals);
@@ -321,6 +321,14 @@ const MEDAL_PRESETS = {
     caption: "Hosts climb the medal table at home. Spain jumped from 25th to 10th at Barcelona 1992, South Korea from 11th to 6th " +
       "at Seoul 1988, Japan from 9th to 4th at Tokyo 1964, and Australia from 11th to 3rd at Melbourne 1956 and from 5th to 3rd " +
       "at Sydney 2000. The US, 2nd in 1992, topped the table at Atlanta 1996. Every host except the US slipped back at the next Games.",
+  },
+  winter: {
+    selected: ["NOR", "AUT", "SUI", "USA"], mode: "rank", season: "Winter",
+    highlight: [["NOR", 1924], ["NOR", 1952], ["NOR", 1968], ["USA", 1932], ["USA", 2010]],
+    caption: "Ranked by total medals, Norway, a country of about 5 million, topped five of the first six Winter Games and " +
+      "has not finished below 6th since 1994. Austria (8 million) has been in the top 7 at every Winter Games since 1988, " +
+      "and Switzerland (8 million) reached 3rd in 1948 and 1988. The United States, with over 300 million people, " +
+      "has topped the Winter table only twice, in 1932 and 2010. The chart below shows how far ahead of their size these countries are.",
   },
 };
 const RANK_CAP = 30;  // the rank view never goes below #30, so the top of the table stays readable
@@ -635,6 +643,24 @@ function medalChart(medals, games) {
 }
 
 // ---------------- Part 3. Body types by sport ----------------
+const LB = 0.45359237;  // kg per pound
+// cm -> [feet, inches], with inches rounded and never shown as 12.
+const toFeet = cm => { const t = Math.round(cm / 2.54); return [Math.floor(t / 12), t % 12]; };
+const feetText = cm => { const [f, i] = toFeet(cm); return `${f}\u2032${i}\u2033`; };
+// Famous characters with different builds, for readers who'd rather not type their own numbers.
+// sex: 0 = compare with women, 1 = with men. Heights and weights are approximate, commonly listed figures.
+const CHARACTERS = [
+  { name: "Walter White", from: "Breaking Bad", sex: 1, h: 178, w: 75 },
+  { name: "Homer Simpson", from: "The Simpsons", sex: 1, h: 183, w: 109 },
+  { name: "Captain America", from: "Marvel films", sex: 1, h: 188, w: 100 },
+  { name: "The Mountain", from: "Game of Thrones", sex: 1, h: 206, w: 180 },
+  { name: "Tyrion Lannister", from: "Game of Thrones", sex: 1, h: 135, w: 52 },
+  { name: "Sheldon Cooper", from: "The Big Bang Theory", sex: 1, h: 186, w: 66 },
+  { name: "Rachel Green", from: "Friends", sex: 0, h: 164, w: 54 },
+  { name: "Wonder Woman", from: "DC films", sex: 0, h: 178, w: 59 },
+  { name: "Brienne of Tarth", from: "Game of Thrones", sex: 0, h: 191, w: 86 },
+];
+
 function bodyChart(bodies) {
   const BW = 600, BH = 470, BM = { t: 14, r: 14, b: 44, l: 52 };
   const sports = bodies.sports;
@@ -729,6 +755,7 @@ function bodyChart(bodies) {
       .attr("transform", d => `translate(${x(d.h)},${y(d.w)})`)
       .on("mousemove", (event, d) => showTip(event, `<div class="dim">${sports[d.s].name}, ${SEX[state.sex]}</div>
         <b>${d.h.toFixed(0)} cm · ${d.w.toFixed(0)} kg</b>
+        <div class="dim">${feetText(d.h)} · ${Math.round(d.w / LB)} lb</div>
         <div class="dim">average of ${fmtInt(d.n)} ${state.medalOnly ? "medalists" : "athletes"} since 1960</div>`))
       .on("mouseleave", hideTip)
       .on("click", (event, d) => { state.sport = d.s; update(); })
@@ -764,42 +791,86 @@ function bodyChart(bodies) {
     const cy = Math.max(y.domain()[0], Math.min(y.domain()[1], you.w));
     youG.attr("opacity", 1).attr("transform", `translate(${x(cx)},${y(cy)})`).raise();
   }
+  // Units: imperial by default for the site's mostly American readers. Switching converts what is typed.
+  let fitUnit = "imperial";
+  const num = id => parseFloat(d3.select(id).property("value"));
+  const readInputs = () => fitUnit === "metric"
+    ? { h: num("#fit-cm"), w: num("#fit-kg") }
+    : { h: (num("#fit-ft") * 12 + (num("#fit-in") || 0)) * 2.54, w: num("#fit-lb") * LB };
+  function fillInputs(h, w) {
+    const ok = Number.isFinite(h), okW = Number.isFinite(w), ft = ok ? toFeet(h) : ["", ""];
+    d3.select("#fit-cm").property("value", ok ? Math.round(h) : "");
+    d3.select("#fit-ft").property("value", ft[0]);
+    d3.select("#fit-in").property("value", ft[1]);
+    d3.select("#fit-kg").property("value", okW ? Math.round(w) : "");
+    d3.select("#fit-lb").property("value", okW ? Math.round(w / LB) : "");
+  }
   const unitMark = segButtons("#fit [data-unit]", "unit", u => {
+    const typed = readInputs();
+    fitUnit = u;
     d3.selectAll("#fit .metric").attr("hidden", u === "metric" ? null : true);
     d3.selectAll("#fit .imperial").attr("hidden", u === "imperial" ? null : true);
     unitMark(u);
-    fitUnit = u;
+    fillInputs(typed.h, typed.w);
+    if (you) findMatch(lastWho);  // restate the result in the new units
   });
-  let fitUnit = "metric";
-  unitMark("metric");
-  function findMatch() {
-    const num = id => parseFloat(d3.select(id).property("value"));
-    const h = fitUnit === "metric" ? num("#fit-cm") : (num("#fit-ft") * 12 + (num("#fit-in") || 0)) * 2.54;
-    const w = fitUnit === "metric" ? num("#fit-kg") : num("#fit-lb") * 0.4536;
+  unitMark("imperial");
+  const fmtH = cm => fitUnit === "metric" ? `${Math.round(cm)} cm` : (([f, i]) => `${f}\u2032${i}\u2033`)(toFeet(cm));
+  const fmtW = kg => fitUnit === "metric" ? `${Math.round(kg)} kg` : `${Math.round(kg / LB)} lb`;
+
+  const unlock = () => {
+    d3.select("#body-gate").classed("locked", false);
+    d3.select("#body-gate-msg").attr("hidden", true);
+  };
+  d3.select("#fit-skip").on("click", unlock);
+
+  // Characters the reader can borrow a body from. Figures are the commonly listed ones, approximate.
+  d3.select("#char-list").selectAll("button").data(CHARACTERS).join("button").attr("type", "button").attr("class", "char")
+    .html(d => `<b>${d.name}</b><span>${d.from}</span>`)
+    .attr("title", d => `${feetText(d.h)} · ${Math.round(d.w / LB)} lb (${d.h} cm · ${d.w} kg)`)
+    .on("click", function (event, d) {
+      d3.selectAll("#char-list .char").classed("on", c => c === d);
+      state.sex = d.sex;
+      fillInputs(d.h, d.w);
+      findMatch(d);
+    });
+
+  let lastWho = null;
+  function findMatch(character = null) {
+    lastWho = character;
+    const { h, w } = character ?? readInputs();
     const out = d3.select("#fit-result").attr("hidden", null);
     if (!(h >= 120 && h <= 240 && w >= 30 && w <= 220)) {
-      out.html("Enter a height between 120 and 240 cm (4 to 7.9 ft) and a weight between 30 and 220 kg (66 to 485 lb).");
+      out.html("Enter a height between 120 and 240 cm (3\u203211\u2033 to 7\u203210\u2033) and a weight between 30 and 220 kg (66 to 485 lb).");
       return;
     }
+    if (!character) d3.selectAll("#char-list .char").classed("on", false);
     you = { h, w };
+    youG.select("text").text(character ? character.name : "You");
     const star = youG.select("path").classed("pop", false).node();
     void star.getBoundingClientRect();
     star.classList.add("pop");
     const { near, far } = matchYou(centroids());
     state.sport = near.s;
     update();
+    unlock();
     const who = state.sex ? "man" : "woman";
-    out.html(`You're built most like the average Olympic <b>${sports[near.s].name}</b> ${who}
-      (${near.h.toFixed(0)} cm, ${near.w.toFixed(0)} kg), now highlighted in the chart. The furthest from you:
-      <b>${sports[far.s].name}</b> (${far.h.toFixed(0)} cm, ${far.w.toFixed(0)} kg).
-      <span class="dim">Comparing with Olympic ${SEX[state.sex]}. Switch Women/Men above to compare with the other group.</span>`);
-    GUESSES.body = { sport: sports[near.s].name, sexLabel: SEX[state.sex] };
-    d3.select("#fit").classed("done", true);
-    renderScore();
+    const subject = character
+      ? `<b>${character.name}</b> (${character.from}; ${fmtH(h)}, ${fmtW(w)}) is`
+      : `At ${fmtH(h)} and ${fmtW(w)}, you're`;
+    out.html(`${subject} built most like the average Olympic <b>${sports[near.s].name}</b> ${who}
+      (${fmtH(near.h)}, ${fmtW(near.w)}), now highlighted in the chart. The furthest:
+      <b>${sports[far.s].name}</b> (${fmtH(far.h)}, ${fmtW(far.w)}).
+      <span class="dim">Comparing with Olympic ${SEX[state.sex]}. Switch Women/Men to compare with the other group.</span>`);
+    if (!character) {
+      GUESSES.body = { sport: sports[near.s].name, sexLabel: SEX[state.sex] };
+      d3.select("#fit").classed("done", true);
+      renderScore();
+    }
   }
   d3.select("#fit-form").on("submit", event => { event.preventDefault(); findMatch(); });
   // Re-match when the reader switches between women and men.
-  d3.selectAll("#bodies [data-sex]").on("click.fit", () => { if (you) findMatch(); });
+  d3.selectAll("#bodies [data-sex]").on("click.fit", () => { if (you) findMatch(lastWho); });
 
   // Side panel: the selected sport's average height at each Games, against all sports.
   const TW = 340, TH = 250, TM = { t: 14, r: 70, b: 28, l: 40 };

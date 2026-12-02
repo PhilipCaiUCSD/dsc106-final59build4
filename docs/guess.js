@@ -197,28 +197,58 @@ function drawItChart(games) {
   render();
 }
 
-// ---------------- Guess 2. How many countries won a medal? (unit chart) ----------------
-function medalGuess(games) {
-  const rio = games.find(g => g.Year === 2016 && g.Season === "Summer");
-  const total = rio.countries, actual = rio.medalNations;
-  const COLS = 23, S = 22, GAP = 5, step = S + GAP;
+// ---------------- Guess 2. How many countries won a medal? (flags in medal-table order) ----------------
+// Every country at Rio is a flag, ordered by its place in the medal table (countries with no medal are
+// ordered by team size, so the empty tail does not give the answer away). The slider marks how far down
+// the table the reader thinks the medals reached.
+const flagSrc = iso => `img/web/flags/${iso}.png`;
+function medalGuess(games, rio) {
+  const g16 = games.find(g => g.Year === 2016 && g.Season === "Summer");
+  const total = rio.length, actual = rio.filter(r => r.total > 0).length;
+  const COLS = 23, CW = 39, CH = 31, FW = 33, FH = 22;
   const rows = Math.ceil(total / COLS);
-  const gw = COLS * step - GAP, h = rows * step - GAP + 30;
-  const ox = (W - gw) / 2;
-  const svg = d3.select("#unit-chart").append("svg").attr("viewBox", `0 0 ${W} ${h}`);
-  const cells = d3.range(total).map(i => ({ i, x: ox + (i % COLS) * step, y: 24 + Math.floor(i / COLS) * step }));
-  const rect = svg.selectAll("rect.unit").data(cells).join("rect").attr("class", "unit")
-    .attr("x", d => d.x).attr("y", d => d.y).attr("width", S).attr("height", S).attr("rx", 4);
+  const ox = (W - COLS * CW) / 2, oy = 26;
+  const h = oy + rows * CH + 4;
+  const svg = d3.select("#unit-chart").append("svg").attr("viewBox", `0 0 ${W} ${h}`).attr("class", "flag-grid");
+  const cells = rio.map((r, i) => ({ ...r, i, x: ox + (i % COLS) * CW, y: oy + Math.floor(i / COLS) * CH }));
+  const flags = svg.selectAll("g.flag").data(cells).join(enter => {
+    const g = enter.append("g").attr("class", "flag").attr("transform", d => `translate(${d.x},${d.y})`);
+    g.append("rect").attr("class", "flag-bg").attr("width", FW).attr("height", FH).attr("rx", 2);
+    g.filter(d => d.iso).append("image").attr("href", d => flagSrc(d.iso)).attr("width", FW).attr("height", FH)
+      .attr("preserveAspectRatio", "xMidYMid meet");
+    g.filter(d => !d.iso).append("text").attr("class", "flag-code").attr("x", FW / 2).attr("y", FH / 2 + 4)
+      .attr("text-anchor", "middle").text(d => d.noc);
+    g.append("rect").attr("class", "flag-ring").attr("x", -2).attr("y", -2).attr("width", FW + 4).attr("height", FH + 4).attr("rx", 3);
+    return g;
+  });
+  // The reader's cut-off: a bar just after the last flag they think won something.
+  const cut = svg.append("line").attr("class", "flag-cut");
   const caption = svg.append("text").attr("class", "unit-caption").attr("x", ox).attr("y", 14);
   const slider = d3.select("#unit-slider").attr("max", total);
   const out = d3.select("#unit-out");
   let revealed = false;
 
+  const medals = d => `🥇${d.g} 🥈${d.s} 🥉${d.b}`;
+  flags.on("mousemove", (event, d) => showTip(event, `<div class="dim">#${d.i + 1} in the Rio medal table</div><b>${d.name}</b>
+      <div class="dim">${fmtInt(d.athletes)} athletes sent</div>` +
+      (revealed ? (d.total ? `<div>${medals(d)} · <b>${d.total}</b> medals</div>` : "<div>No medals</div>") : "")))
+    .on("mouseleave", hideTip);
+
+  function placeCut(n) {
+    const i = Math.min(n, total) - 1;
+    if (n <= 0) { cut.attr("opacity", 0); return; }
+    const d = cells[i];
+    const x = d.x + FW + (CW - FW) / 2;
+    cut.attr("opacity", 1).attr("x1", x).attr("x2", x).attr("y1", d.y - 4).attr("y2", d.y + FH + 4);
+  }
   function render() {
     const n = +slider.property("value");
     out.html(`<b>${n}</b> countries won a medal, <b>${total - n}</b> won nothing`);
-    rect.attr("fill", d => d.i < n ? "#ecd27a" : "#e2e2e6").attr("stroke", "none");
-    caption.text(`Each square is one of the ${total} countries in Rio. Gold = your guess of medal winners.`);
+    flags.classed("off", d => d.i >= n);
+    placeCut(n);
+    const last = cells[n - 1];
+    caption.text(n ? `Your guess: the medals reached as far as ${last.name} (#${n}). Greyed flags won nothing.`
+      : "Your guess: no country won a medal.");
   }
   slider.on("input", () => { if (!revealed) render(); });
 
@@ -228,20 +258,25 @@ function medalGuess(games) {
     slider.property("disabled", true);
     d3.selectAll("#unit-reveal, #unit-skip").property("disabled", true);
     const n = skipped ? null : +slider.property("value");
-    rect.transition().delay(d => d.i * 6).duration(250)
-      .attr("fill", d => d.i < actual ? GOLD : "#d4d4d8");
-    // Squares where the guess and the truth disagree get a dashed outline.
+    // Sweep down the table: winners light up, the rest grey out.
+    flags.transition().delay(d => d.i * 7).duration(10)
+      .on("end", function (d) { d3.select(this).classed("off", d.i >= actual).classed("won", d.i < actual); });
     if (n != null) {
-      rect.filter(d => (d.i < n) !== (d.i < actual)).transition().delay(total * 6 + 200)
-        .attr("stroke", "#1d1d1f").attr("stroke-width", 1.6).attr("stroke-dasharray", "3 2");
+      flags.filter(d => (d.i < n) !== (d.i < actual)).transition().delay(total * 7 + 200).duration(10)
+        .on("end", function () { d3.select(this).classed("wrong", true); });
     }
-    caption.text(`Gold: the ${actual} countries that won at least one medal. Grey: the ${total - actual} that won nothing.` +
+    cut.transition().duration(300).attr("opacity", n == null ? 0 : 0.35);
+    const lastWin = cells[actual - 1];
+    caption.text(`In colour: the ${actual} countries that won a medal, down to ${lastWin.name}. Grey: the ${total - actual} that won nothing.` +
       (n != null && n !== actual ? " Outlined: where your guess was off." : ""));
     GUESSES.nations = { key: "nations", guess: n, actual, total };
-    const top = fmtPct(rio.top10Share);
+    const top = fmtPct(g16.top10Share);
+    const surprise = cells.filter(d => d.g > 0 && d.iso && d.athletes < 15).sort((a, b) => a.athletes - b.athletes)
+      .map(d => `${d.name} (${d.athletes} athletes)`);
     d3.select("#unit-result").attr("hidden", null).html(
       (n == null ? "" : `You guessed <b>${n}</b>. The answer is <b>${actual}</b>. `) +
-      `${total - actual} of ${total} countries went home with nothing, and the ten biggest winners alone took ${top} of all ${fmtInt(rio.medalsAwarded)} medals.`);
+      `${total - actual} of ${total} countries went home with nothing, and the ten biggest winners alone took ${top} of all ${fmtInt(g16.medalsAwarded)} medals.` +
+      (surprise.length ? ` Some tiny teams still won gold: ${surprise.slice(0, 4).join(", ")}. Hover any flag for its medals.` : ""));
     d3.select("#spread-gate").classed("locked", false);
     d3.select("#gate-msg").attr("hidden", true);
     renderScore();

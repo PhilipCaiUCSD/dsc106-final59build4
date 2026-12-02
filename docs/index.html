@@ -3,12 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Visualizing Historic Olympic Trends</title>
+  <title>120 Years of the Olympics: How the Games Evolved to Be Won</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap">
-  <link rel="stylesheet" href="style.css?v=20261201i">
-  <link rel="stylesheet" href="decor.css?v=20261201i">
+  <link rel="stylesheet" href="style.css?v=20261202a">
+  <link rel="stylesheet" href="decor.css?v=20261202a">
+  <link rel="stylesheet" href="build4.css?v=20261202a">
 </head>
 <body>
   <nav class="topbar" id="topbar" aria-label="Chapters">
@@ -18,7 +19,8 @@
       <a href="#growth" data-sec="growth"><b>2</b> Participation</a>
       <a href="#bodies" data-sec="bodies"><b>3</b> Body types</a>
       <a href="#ages" data-sec="ages"><b>4</b> Ages</a>
-      <a href="#takeaways" data-sec="takeaways"><b>5</b> Takeaways</a>
+      <a href="#winrate" data-sec="winrate"><b>5</b> Win rate</a>
+      <a href="#takeaways" data-sec="takeaways"><b>6</b> Takeaways</a>
     </div>
     <div class="progress"><i id="progress"></i></div>
   </nav>
@@ -28,17 +30,20 @@
       <div class="hero-text">
         <p class="kicker">DSC 106 Final Project · Team 59</p>
         <h1>120 Years of the Olympics</h1>
+        <p class="subtitle">How the Games evolved to be won</p>
         <p class="byline">By Philip Cai, Vidit Batta, and Rayaan Ahmed</p>
         <p class="lede">In 1896, 176 athletes from 12 countries went to Athens, and none of them were women.
           By Rio 2016 there were 11,179 athletes from 207 countries.
-          The Games opened up to the whole world. <b>Did the medals follow?</b></p>
+          In between, the Olympics turned from a small amateur meet into a competition optimized at every level:
+          <b>which countries win, what body each sport demands, how long careers last, and which traits pay off.</b></p>
         <p class="lede-sub">Before each chart you'll make a guess, then see the real answer. Each guess earns a gold, silver or bronze medal, or none if it is way off. Your haul is tallied at the end.</p>
         <nav class="toc" aria-label="Sections">
           <a href="#spread"><b>1</b> Medals</a>
           <a href="#growth"><b>2</b> Participation</a>
           <a href="#bodies"><b>3</b> Body types</a>
           <a href="#ages"><b>4</b> Ages</a>
-          <a href="#takeaways"><b>5</b> Takeaways</a>
+          <a href="#winrate"><b>5</b> Win rate</a>
+          <a href="#takeaways"><b>6</b> Takeaways</a>
         </nav>
       </div>
 
@@ -71,7 +76,8 @@
       <h2>Who goes home with a medal?</h2>
       <div class="guess" id="unitguess">
         <p class="q"><span class="qnum">Guess 1 of 3</span>
-          207 countries sent athletes to Rio 2016, and 973 medals were handed out. <b>How many of those countries won at least one?</b></p>
+          207 countries sent athletes to Rio 2016, and 973 medals were handed out. <b>How many of those countries won at least one?</b>
+          The flags are in medal-table order, so slide until you reach the last country you think made the podium.</p>
         <div class="slider-row">
           <input type="range" id="unit-slider" min="0" max="207" value="104" aria-label="Countries that won a medal">
           <output id="unit-out"></output>
@@ -85,9 +91,11 @@
       </div>
       <p class="gate-msg" id="gate-msg">Make your guess to unlock the chart below.</p>
       <div class="gate locked" id="spread-gate">
-      <p class="story">In Rio, 207 countries competed and only 86 of them won a single medal. The ten biggest winners
-        still took more than half of all medals. That share has fallen since the 1980s, but the field grew far faster
-        than the list of winners.</p>
+      <p class="story">Opening the Games to the world did not spread the medals around. In Rio, 207 countries competed
+        and only 86 won a single medal, while the ten biggest winners took more than half of them. Winning had become
+        something a country builds, with coaches, training centres and money, and the countries that built it first
+        kept most of the podium. The top 10's share has fallen since the 1980s, but the field grew far faster than the
+        list of winners.</p>
       <p class="note">Hover a Games for the numbers.</p>
       <div class="controls">
         <div class="seg" role="group" aria-label="Spread measure">
@@ -125,9 +133,11 @@
         <figcaption>Moscow, 1980: the opening ceremony at the Lenin Stadium, with more than 60 countries staying away.
           <span>Vladimir Rodionov / RIA Novosti archive, CC BY-SA 3.0, via Wikimedia Commons.</span></figcaption>
       </figure>
-      <p class="story">Raw medal counts are unfair across a century: Rio handed out more than twice as many medals as
-        Antwerp did in 1920. <b>Share of all medals</b> compares countries on equal terms, and <b>Change since…</b>
-        measures every country against the same Games. Start with a story, or build your own.</p>
+      <p class="story">The medal table is where countries keep score of how well their sport systems work. During the
+        Cold War it became a contest between two state-run medal machines. Raw counts are unfair across a century,
+        though: Rio handed out more than twice as many medals as Antwerp did in 1920. <b>Share of all medals</b>
+        compares countries on equal terms, and <b>Change since…</b> measures every country against the same Games.
+        Start with a story, or build your own.</p>
       <div class="controls">
         <span class="label">Stories:</span>
         <div class="seg" role="group" aria-label="Medal stories">
@@ -135,6 +145,7 @@
           <button data-preset="coldwar">The Cold War race</button>
           <button data-preset="hands">Medals change hands</button>
           <button data-preset="home">Home advantage</button>
+          <button data-preset="winter">Small countries, big winters</button>
         </div>
       </div>
       <div class="controls">
@@ -166,6 +177,28 @@
         <button type="button" id="medal-storyview" class="link" hidden>Back to the story's view</button></p>
       <div class="chart" id="medal-chart"></div>
       <p class="story-caption" id="medal-caption"></p>
+
+      <div class="subviz" id="winter">
+        <h3>Small countries, big winters</h3>
+        <p class="story">In the Summer Games, a big population is a big advantage. The Winter Games reward a different
+          kind of optimization: snow, mountains, and decades spent building a few sports. Norway, with fewer than
+          5 million people, won <b>137</b> Winter medals from 1994 to 2014, close to the <b>150</b> won by the United States
+          with 63 times as many people. Austria, with 8 million, won 99, more than Italy (67) or France (59), each with about seven times as many people. Each flag is one
+          country; switch to the Summer Games to see the same countries look ordinary.</p>
+        <div class="controls">
+          <div class="seg" role="group" aria-label="Season for the population chart">
+            <button data-wseason="winter" class="on">Winter 1994–2014</button>
+            <button data-wseason="summer">Summer 1996–2016</button>
+          </div>
+          <div class="seg" role="group" aria-label="Measure for the population chart">
+            <button data-wmeasure="total" class="on">Total medals</button>
+            <button data-wmeasure="percap">Medals per million people</button>
+          </div>
+        </div>
+        <p class="note" id="winter-note"></p>
+        <div class="chart" id="winter-chart"></div>
+        <p class="readout" id="winter-readout"></p>
+      </div>
     </section>
 
     <section class="viz" id="growth" data-num="02">
@@ -192,9 +225,10 @@
         <figcaption>Athens, 1896: Spyridon Louis of Greece enters the stadium to win the first Olympic marathon.
           <span>Illustration, 1897. Public domain, via Wikimedia Commons.</span></figcaption>
       </figure>
-      <p class="story">The medal table barely opened up, but the field around it changed completely. The early Olympics were a small meet for Europe and the United States. Almost every Games since
-        has brought more countries and more women, and the dips are not random: they are wars, the cost of travel,
-        and boycotts. Switch the measure to see each one.</p>
+      <p class="story">The medal table barely opened up, but the field around it changed completely, and a bigger field
+        is a harder one to beat. The early Olympics were a small meet for Europe and the United States. Almost every
+        Games since has brought more countries and more women, so each medal is fought over by a wider pool of talent.
+        The dips are not random: they are wars, the cost of travel, and boycotts. Switch the measure to see each one.</p>
       <p class="note">Each point is one Games. Hover for details.</p>
       <div class="controls">
         <div class="seg" role="group" aria-label="Measure">
@@ -213,51 +247,66 @@
     <section class="viz" id="bodies" data-num="03">
       <p class="part">Part 3 · Body types</p>
       <h2>Every sport has its own body</h2>
-      <p class="story">With 200 countries chasing the same medals, being fit is not enough. Each sport now selects for a
-        body built for it, and the gaps keep growing: men's basketball players are 18 cm taller than in 1936, while
-        women gymnasts got shorter. Each grey dot is one athlete since 1960; the coloured dots are the sport you pick.</p>
-      <div class="controls">
-        <span class="label">Try:</span>
-        <div class="seg" role="group" aria-label="Body stories">
-          <button data-bp="Basketball|1">Basketball, men</button>
-          <button data-bp="Gymnastics|0">Gymnastics, women</button>
-          <button data-bp="Volleyball|0">Volleyball, women</button>
-          <button data-bp="Weightlifting|1">Weightlifting, men</button>
-        </div>
-      </div>
-      <div class="controls">
-        <div class="seg" role="group" aria-label="Sex">
-          <button data-sex="0">Women</button>
-          <button data-sex="1" class="on">Men</button>
-        </div>
-        <select id="sport-select" aria-label="Sport"></select>
-        <div class="seg"><label><input type="checkbox" id="medal-only"> Medalists only</label></div>
-      </div>
+      <p class="story">With 200 countries chasing the same medals, being fit is no longer enough. Each sport has
+        optimized for the body that wins it, and the gaps keep growing: men's basketball players are 18 cm taller than
+        in 1936, while women gymnasts got shorter.</p>
       <div class="guess" id="fit">
         <p class="q"><span class="qnum">Your turn</span>
-          <b>Which Olympic sport is built for you?</b> Enter your height and weight to see which sport's average athlete
-          is closest to you. Nothing you type leaves your browser.</p>
+          <b>Before you look: which Olympic sport is built for you?</b> Enter your height and weight to find the sport
+          whose average athlete is closest to you, or borrow a famous character's. Nothing you type leaves your browser.</p>
         <form id="fit-form" class="fit-form">
           <div class="seg" role="group" aria-label="Units">
-            <button type="button" data-unit="metric">cm / kg</button>
-            <button type="button" data-unit="imperial">ft / lb</button>
+            <button type="button" data-unit="imperial">Imperial (ft, lb)</button>
+            <button type="button" data-unit="metric">Metric (cm, kg)</button>
           </div>
-          <span class="metric"><input id="fit-cm" type="number" min="120" max="240" placeholder="175" aria-label="Height in cm"> cm</span>
-          <span class="metric"><input id="fit-kg" type="number" min="30" max="220" placeholder="70" aria-label="Weight in kg"> kg</span>
-          <span class="imperial" hidden><input id="fit-ft" type="number" min="4" max="7" placeholder="5" aria-label="Height, feet"> ft
-            <input id="fit-in" type="number" min="0" max="11" placeholder="9" aria-label="Height, inches"> in</span>
-          <span class="imperial" hidden><input id="fit-lb" type="number" min="66" max="485" placeholder="155" aria-label="Weight in pounds"> lb</span>
+          <span class="imperial"><input id="fit-ft" type="number" min="4" max="7" placeholder="5" aria-label="Height, feet"> ft
+            <input id="fit-in" type="number" min="0" max="11.9" step="0.5" placeholder="9" aria-label="Height, inches"> in</span>
+          <span class="imperial"><input id="fit-lb" type="number" min="66" max="485" placeholder="155" aria-label="Weight in pounds"> lb</span>
+          <span class="metric" hidden><input id="fit-cm" type="number" min="120" max="240" placeholder="175" aria-label="Height in cm"> cm</span>
+          <span class="metric" hidden><input id="fit-kg" type="number" min="30" max="220" placeholder="70" aria-label="Weight in kg"> kg</span>
+          <div class="seg" role="group" aria-label="Compare me with">
+            <span class="label">Compare with</span>
+            <button type="button" data-sex="0">Women</button>
+            <button type="button" data-sex="1" class="on">Men</button>
+          </div>
           <button type="submit" class="primary">Find my sport</button>
         </form>
+        <div class="characters">
+          <span class="label">Or try a character:</span>
+          <div id="char-list" class="char-list"></div>
+        </div>
+        <div class="guess-actions"><button type="button" id="fit-skip" class="link">Skip to the chart</button></div>
         <p class="result" id="fit-result" hidden></p>
       </div>
-      <p class="note">Circles mark each sport's average. Hover one for its numbers, click it to pick that sport.</p>
-      <div class="body-wrap">
-        <div class="chart" id="body-chart"></div>
-        <div class="side">
-          <h3 id="trend-title"></h3>
-          <div class="chart" id="trend-chart"></div>
-          <p class="readout" id="body-readout"></p>
+      <p class="gate-msg" id="body-gate-msg">Enter a height and weight, or pick a character, to unlock the chart.</p>
+      <div class="gate locked" id="body-gate">
+        <p class="story">Each grey dot is one athlete since 1960; the coloured dots are the sport you pick, and the star
+          is you (or your character).</p>
+        <div class="controls">
+          <span class="label">Try:</span>
+          <div class="seg" role="group" aria-label="Body stories">
+            <button data-bp="Basketball|1">Basketball, men</button>
+            <button data-bp="Gymnastics|0">Gymnastics, women</button>
+            <button data-bp="Volleyball|0">Volleyball, women</button>
+            <button data-bp="Weightlifting|1">Weightlifting, men</button>
+          </div>
+        </div>
+        <div class="controls">
+          <div class="seg" role="group" aria-label="Sex">
+            <button data-sex="0">Women</button>
+            <button data-sex="1" class="on">Men</button>
+          </div>
+          <select id="sport-select" aria-label="Sport"></select>
+          <div class="seg"><label><input type="checkbox" id="medal-only"> Medalists only</label></div>
+        </div>
+        <p class="note">Circles mark each sport's average. Hover one for its numbers, click it to pick that sport.</p>
+        <div class="body-wrap">
+          <div class="chart" id="body-chart"></div>
+          <div class="side">
+            <h3 id="trend-title"></h3>
+            <div class="chart" id="trend-chart"></div>
+            <p class="readout" id="body-readout"></p>
+          </div>
         </div>
       </div>
     </section>
@@ -265,7 +314,7 @@
     <section class="viz" id="ages" data-num="04">
       <p class="part">Part 4 · Ages</p>
       <h2>How old is an Olympian?</h2>
-      <p class="story">For most of the 20th century the Games got younger. The average Summer Olympian was almost 28 in
+      <p class="story">Careers were optimized too. For most of the 20th century the Games got younger. The average Summer Olympian was almost 28 in
         1920 and under 24&frac12; by 1980. Then the trend turned: once professionals were let in from 1988, athletes could
         make a living from sport and stay in it longer. By Rio the average was back above 26. Some sports swung much
         further: women gymnasts averaged just 16 in 1980, while archers went from their late 30s to their mid 20s.</p>
@@ -294,24 +343,102 @@
       <p class="readout" id="age-readout"></p>
     </section>
 
-    <section class="viz" id="takeaways" data-num="05">
+    <section class="viz" id="winrate" data-num="05">
+      <p class="part">Part 5 · Win rate</p>
+      <h2>What does a winner look like?</h2>
+      <p class="story">Everyone at the Olympics is elite, but some traits still pay off. This chart takes every entry
+        since 1896 (one athlete in one event) and asks how often it ended with a medal, grouped by height, weight, build,
+        age or country. A flat line means the trait doesn't matter. A steep one shows what a sport has been selecting for.</p>
+      <div class="controls">
+        <span class="label">Try:</span>
+        <div class="seg wrap" role="group" aria-label="Win rate scenarios">
+          <button data-wp="swim">Tall swimmers</button>
+          <button data-wp="gym">Small gymnasts</button>
+          <button data-wp="cox">Rowing's coxswains</button>
+          <button data-wp="hoops">Basketball height</button>
+          <button data-wp="age">Peak age</button>
+          <button data-wp="nations">Best countries</button>
+        </div>
+      </div>
+      <div class="controls">
+        <div class="seg" role="group" aria-label="Attribute">
+          <button data-wa="height" class="on">Height</button>
+          <button data-wa="weight">Weight</button>
+          <button data-wa="bmi">Weight ÷ height² (BMI)</button>
+          <button data-wa="age">Age</button>
+          <button data-wa="country">Country</button>
+        </div>
+        <div class="seg" role="group" aria-label="Athletes">
+          <button data-wx="all" class="on">Everyone</button>
+          <button data-wx="0">Women</button>
+          <button data-wx="1">Men</button>
+          <button data-wx="split">Women vs men</button>
+        </div>
+      </div>
+      <div class="controls">
+        <form id="wr-sport-form" class="search-form">
+          <input id="wr-sport" list="wr-sport-list" placeholder="Search a sport…" aria-label="Sport" autocomplete="off">
+          <datalist id="wr-sport-list"></datalist>
+          <button type="submit">Filter</button>
+        </form>
+        <div id="wr-sport-chip" class="chips"></div>
+        <label class="bin-ctl" id="wr-bin-wrap">Bin size <input type="range" id="wr-bin" min="1" max="10" step="1" value="4"> <output id="wr-bin-out"></output></label>
+        <div class="seg" id="wr-min-wrap" role="group" aria-label="Minimum entries" hidden>
+          <span class="label">Entries:</span>
+          <button data-wmin="100">≥100</button>
+          <button data-wmin="500" class="on">≥500</button>
+          <button data-wmin="2000">≥2,000</button>
+          <button data-wmin="all">All</button>
+        </div>
+      </div>
+      <p class="note" id="wr-note"></p>
+      <div class="chart" id="wr-chart"></div>
+      <p class="story-caption" id="wr-caption"></p>
+      <div class="wr-panels">
+        <div class="panel" id="wr-perf">
+          <h3>Over- and underperformers</h3>
+          <p class="note" id="wr-perf-note"></p>
+          <div class="perf-cols">
+            <table class="perf over"><thead><tr><th>Overperformers</th><th>Win rate</th><th>Entries</th></tr></thead><tbody></tbody></table>
+            <table class="perf under"><thead><tr><th>Underperformers</th><th>Win rate</th><th>Entries</th></tr></thead><tbody></tbody></table>
+          </div>
+        </div>
+        <div class="panel" id="wr-breakdown">
+          <div class="panel-head">
+            <h3>Sport breakdown</h3>
+            <div class="seg small" role="group" aria-label="Sort sports">
+              <button data-wsort="entries" class="on">Most entries</button>
+              <button data-wsort="rate">Top win rate</button>
+              <button data-wsort="name">A–Z</button>
+            </div>
+          </div>
+          <p class="note">Click a sport to see its curve.</p>
+          <div id="wr-list" class="wr-list"></div>
+          <button type="button" id="wr-more" class="more">View all sports</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="viz" id="takeaways" data-num="06">
       <figure class="finale-photo" aria-hidden="false">
         <img src="img/web/rio-fireworks.jpg" alt="Fireworks over the Maracanã stadium, Rio 2016 opening ceremony" loading="lazy">
         <figcaption>Rio 2016 opening ceremony. Photo: Olympics.com.</figcaption>
       </figure>
       <p class="part">Takeaways</p>
-      <h2>What 120 years of results say</h2>
+      <h2>120 years of optimization</h2>
       <div class="takeaway-head">
-        <p class="big-takeaway">The Games opened up to the world. <span>The podium didn't.</span></p>
+        <p class="big-takeaway">The Games opened up to the world. <span>Then winning became a science.</span></p>
         <div class="podium" aria-hidden="true">
           <div class="step s2"><i class="medal silver"></i><span>2</span></div>
           <div class="step s1"><i class="medal gold"></i><span>1</span></div>
           <div class="step s3"><i class="medal bronze"></i><span>3</span></div>
         </div>
       </div>
-      <p class="story">You saw it chart by chart: the line of countries and women arriving kept climbing, while the gold
-        squares stayed a minority and a handful of countries kept most of the medals. The only way left to win was to
-        specialize.</p>
+      <p class="story">Every part of this story is the same change seen from a different angle. As more countries and
+        more women arrived, each medal got harder to win, and everything about winning was optimized: countries built
+        medal programs and specialized where they could dominate, each sport selected the body that wins it, careers
+        stretched to keep athletes at their peak, and the traits that pay off grew sharper. The Olympics didn't just
+        grow. They evolved to be won.</p>
       <div class="scorecard" id="scorecard">
         <h3>Your guesses vs. the data</h3>
         <table>
@@ -323,16 +450,20 @@
         <p id="score-fit"></p>
       </div>
       <ol class="takeaways">
-        <li><b>The medals stayed with a few.</b> In Rio, 121 of 207 countries went home with nothing, and the top ten
-          took 53% of the medals. Until 1988 the top ten never took less than 70%.</li>
-        <li><b>Politics moves the medal table.</b> With the US away in 1980, the Soviet Union won 195 medals. With the
-          Soviets away in 1984, the US won 173. No country has won that many at one Games since.</li>
-        <li><b>Meanwhile, the Games opened up.</b> They went from 12 countries and no women in 1896 to 207 countries and 45% women in 2016.</li>
-        <li><b>Winning now takes a specialist.</b> As the field grew, sports pulled apart by body type. Basketball and
-          volleyball players grew 13 to 18 cm taller, while women gymnasts went from about 160 cm in the 1950s to
-          152 to 155 cm since 1980.</li>
+        <li><b>The field grew, so the bar rose.</b> The Games went from 12 countries and no women in 1896 to
+          207 countries and 45% women in 2016. Every new country and every new athlete made a medal harder to win.</li>
+        <li><b>Medals went to the countries that built systems to win them.</b> In Rio, 121 of 207 countries went home
+          with nothing, and the top ten took 53% of the medals. Until 1988 the top ten never took less than 70%.
+          The Cold War made it a race: with the US away in 1980 the Soviets won 195 medals, and with the Soviets away
+          in 1984 the US won 173.</li>
+        <li><b>Specializing beats being big.</b> Norway, with fewer than 5 million people, won 137 Winter medals from 1994
+          to 2014, nearly as many as the United States with 63 times the population.</li>
+        <li><b>Each sport selects a body.</b> Basketball and volleyball players grew 13 to 18 cm taller, while women
+          gymnasts went from about 160 cm in the 1950s to 152 to 155 cm since 1980.</li>
         <li><b>Careers got longer.</b> Olympians got younger until 1980, then older: women gymnasts averaged 16.3 in
           1980 and 20.3 in Rio, and the average Summer Olympian went from 24.5 to 26.4.</li>
+        <li><b>The right traits pay off.</b> Men's swimming entries from athletes 196 cm or taller ended with a medal about
+          1 time in 4; those from swimmers under 180 cm, about 1 time in 14.</li>
       </ol>
     </section>
 
@@ -351,14 +482,19 @@
     Countries that no longer exist (the Soviet Union, East and West Germany, the 1992 Unified Team) keep their own lines.
     Ages exclude the 1912-1948 art competitions, whose entrants were often in their 60s and 70s.
     Heights and weights are sparse before 1960, so the scatter plot starts in 1960 and the height trends only show Games with at least 10 measured athletes.
+    Populations: <a href="https://data.worldbank.org/indicator/SP.POP.TOTL">World Bank</a>, 2010 (Taiwan: its statistics office).
+    Flags: <a href="https://flagcdn.com">flagcdn.com</a> (public domain). Characters' heights and weights are approximate, from commonly listed figures for the characters or the actors who play them.
+    Win rates count every entry since 1896; a team medal counts for each member of the team.
   </p></footer>
 
   <div id="tooltip" hidden></div>
 
   <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
-  <script src="decor.js?v=20261201i"></script>
-  <script src="guess.js?v=20261201i"></script>
-  <script src="main.js?v=20261201i"></script>
-  <script src="ages.js?v=20261201i"></script>
+  <script src="decor.js?v=20261202a"></script>
+  <script src="guess.js?v=20261202a"></script>
+  <script src="main.js?v=20261202a"></script>
+  <script src="ages.js?v=20261202a"></script>
+  <script type="module" src="winter.js?v=20261202a"></script>
+  <script type="module" src="winrate.js?v=20261202a"></script>
 </body>
 </html>

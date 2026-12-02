@@ -70,7 +70,7 @@ function topbar() {
   window.addEventListener("scroll", onScroll, { passive: true });
   onScroll();
   const links = new Map([...bar.querySelectorAll("[data-sec]")].map(a => [a.dataset.sec, a]));
-  const chapterOf = { growth: "growth", spread: "spread", medals: "spread", bodies: "bodies", ages: "ages", takeaways: "takeaways" };
+  const chapterOf = { growth: "growth", spread: "spread", medals: "spread", bodies: "bodies", ages: "ages", winrate: "winrate", takeaways: "takeaways" };
   const io = new IntersectionObserver(entries => entries.forEach(e => {
     if (!e.isIntersecting) return;
     links.forEach(a => a.classList.remove("on"));
