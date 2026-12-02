@@ -183,3 +183,4 @@ footer ul.credits li b { color: #c3d0e3; }
 #spread .guess, #medals .guess, #spread .story-caption, #medals .story-caption, #wincountry .panel { background: #fff; }
 .subviz, .chart-title { border-top-color: var(--line); }
 .country-label { stroke: #fafaf8; }
+.search-note { margin: 0; font-size: 13px; flex-basis: 100%; }

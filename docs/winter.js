@@ -3,11 +3,13 @@
 // countries to their new positions, so the reader can follow Norway from the top of one chart
 // to the middle of the other.
 import * as d3 from 'https://cdn.jsdelivr.net/npm/d3@7.9.0/+esm';
-import { M, SEASON_COLOR, hideTip, segButtons, showTip } from './common.js?v=20261202r';
+import { M, SEASON_COLOR, hideTip, segButtons, showTip } from './common.js?v=20261202s';
 
 const [countries, rio] = await Promise.all([d3.json('data/winter.json'), d3.json('data/rio.json')]);
-// Every country the reader might look for: medal winners from this chart plus everyone at Rio.
-const names = new Map([...rio, ...countries].map((d) => [d.name, d.noc]));
+// Only countries with at least one medal in these Games can be searched (they are the ones on the charts).
+const names = new Map(countries.map((d) => [d.name, d.noc]));
+// Everyone else at Rio, so a search for a country with no medals can say why it isn't listed.
+const noMedals = new Map(rio.filter((d) => !names.has(d.name)).map((d) => [d.name.toLowerCase(), d.name]));
 
 const width = 940;
 const height = 460;
@@ -70,7 +72,10 @@ d3.select('#winter-search').on('submit', (event) => {
   const hit = [...names].find(([n]) => n.toLowerCase() === q) ?? [...names].find(([n]) => n.toLowerCase().startsWith(q))
     ?? [...names].find(([n, c]) => c.toLowerCase() === q);
   if (!hit) {
-    d3.select('#winter-pick-msg').text(`No country matches "${q}". Pick one from the list.`);
+    const missing = noMedals.get(q) ?? [...noMedals].find(([n]) => n.startsWith(q))?.[1];
+    d3.select('#winter-pick-msg').text(missing
+      ? `${missing} won no medals at these Games, so it isn't included.`
+      : `No country matches "${q}". Pick one from the list.`);
     return;
   }
   if (!state.picked.includes(hit[1])) state.picked = [...state.picked, hit[1]].slice(-5);

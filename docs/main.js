@@ -2,9 +2,9 @@
 // Part 1: how widely the medals spread, and who wins them. Part 2: who goes to the Games.
 // Part 3: body types by sport.
 import * as d3 from 'https://cdn.jsdelivr.net/npm/d3@7.9.0/+esm';
-import { H, M, MEASURES, PALETTE, SEASON_COLOR, W, annotate, cityOf, drawY, fmtInt, fmtPct, frame, hideTip, segButtons, segments, setXDomain, showTip } from './common.js?v=20261202r';
-import { GUESSES, boycottQuiz, drawItChart, medalGuess, renderScore } from './guess.js?v=20261202r';
-import { decorInit } from './decor.js?v=20261202r';
+import { H, M, MEASURES, PALETTE, SEASON_COLOR, W, annotate, cityOf, drawY, fmtInt, fmtPct, frame, hideTip, segButtons, segments, setXDomain, showTip } from './common.js?v=20261202s';
+import { GUESSES, boycottQuiz, drawItChart, medalGuess, renderScore } from './guess.js?v=20261202s';
+import { decorInit } from './decor.js?v=20261202s';
 
 // ---------------- Part 2. Who goes to the Games ----------------
 // Notes are placed on Summer Games (offsets in px from the point).
