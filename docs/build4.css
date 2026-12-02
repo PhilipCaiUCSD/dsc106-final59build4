@@ -134,3 +134,10 @@ table.perf td.n { color: var(--muted); font-size: 12px; font-variant-numeric: ta
 .podium-photo figcaption { font-size: 12px; color: #a9b8cf; margin-top: 8px; line-height: 1.4; }
 .podium-photo figcaption span { display: block; color: #7f90aa; font-size: 11px; margin-top: 2px; }
 .takeaway-head { align-items: center; }
+/* Part 1 timeline brush */
+.timeline-wrap { margin-top: 4px; }
+.tl-bar { fill: #c9c9cf; }
+.tl-bar.on { fill: #6b6b70; }
+.timeline-label { font-size: 12px; fill: var(--ink); font-weight: 600; }
+.brush .selection { fill: var(--accent); fill-opacity: .12; stroke: var(--accent); stroke-width: 1.5; }
+.brush .handle { fill: var(--accent); fill-opacity: .55; }

@@ -2,9 +2,9 @@
 // Part 1: how widely the medals spread, and who wins them. Part 2: who goes to the Games.
 // Part 3: body types by sport.
 import * as d3 from 'https://cdn.jsdelivr.net/npm/d3@7.9.0/+esm';
-import { H, M, MEASURES, PALETTE, SEASON_COLOR, W, annotate, cityOf, drawY, fmtInt, fmtPct, frame, hideTip, segButtons, segments, setXDomain, showTip } from './common.js?v=20261202i';
-import { GUESSES, boycottQuiz, drawItChart, medalGuess, renderScore } from './guess.js?v=20261202i';
-import { decorInit } from './decor.js?v=20261202i';
+import { H, M, MEASURES, PALETTE, SEASON_COLOR, W, annotate, cityOf, drawY, fmtInt, fmtPct, frame, hideTip, segButtons, segments, setXDomain, showTip } from './common.js?v=20261202j';
+import { GUESSES, boycottQuiz, drawItChart, medalGuess, renderScore } from './guess.js?v=20261202j';
+import { decorInit } from './decor.js?v=20261202j';
 
 // ---------------- Part 2. Who goes to the Games ----------------
 // Notes are placed on Summer Games (offsets in px from the point).
@@ -522,9 +522,7 @@ const feetText = cm => { const [f, i] = toFeet(cm); return `${f}\u2032${i}\u2033
 const CHARACTERS = [
   { name: "Walter White", from: "Breaking Bad", sex: 1, h: 178, w: 75 },
   { name: "Homer Simpson", from: "The Simpsons", sex: 1, h: 183, w: 109 },
-  { name: "Captain America", from: "Marvel films", sex: 1, h: 188, w: 100 },
-  { name: "The Mountain", from: "Game of Thrones", sex: 1, h: 206, w: 180 },
-  { name: "Tyrion Lannister", from: "Game of Thrones", sex: 1, h: 135, w: 52 },
+  { name: "Batman", from: "DC films", sex: 1, h: 188, w: 95 },
   { name: "Sheldon Cooper", from: "The Big Bang Theory", sex: 1, h: 186, w: 66 },
   { name: "Rachel Green", from: "Friends", sex: 0, h: 164, w: 54 },
   { name: "Wonder Woman", from: "DC films", sex: 0, h: 178, w: 59 },
@@ -760,8 +758,8 @@ function bodyChart(bodies) {
       ? `<b>${character.name}</b> (${character.from}; ${fmtH(h)}, ${fmtW(w)}) is`
       : `At ${fmtH(h)} and ${fmtW(w)}, you're`;
     out.html(`${subject} built most like the average Olympic <b>${sports[near.s].name}</b> ${who}
-      (${fmtH(near.h)}, ${fmtW(near.w)}), now highlighted in the chart. The furthest:
-      <b>${sports[far.s].name}</b> (${fmtH(far.h)}, ${fmtW(far.w)}).
+      (${fmtH(near.h)}, ${fmtW(near.w)}), now highlighted in the chart. Least like
+      ${character ? "them" : "you"}: <b>${sports[far.s].name}</b> (${fmtH(far.h)}, ${fmtW(far.w)}).
       <span class="dim">Comparing with Olympic ${SEX[state.sex]}. Switch Women/Men to compare with the other group.</span>`);
     if (!character) {
       GUESSES.body = { sport: sports[near.s].name, sexLabel: SEX[state.sex] };

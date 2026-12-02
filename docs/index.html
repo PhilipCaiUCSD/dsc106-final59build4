@@ -7,9 +7,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap">
-  <link rel="stylesheet" href="style.css?v=20261202i">
-  <link rel="stylesheet" href="decor.css?v=20261202i">
-  <link rel="stylesheet" href="build4.css?v=20261202i">
+  <link rel="stylesheet" href="style.css?v=20261202j">
+  <link rel="stylesheet" href="decor.css?v=20261202j">
+  <link rel="stylesheet" href="build4.css?v=20261202j">
 </head>
 <body>
   <nav class="topbar" id="topbar" aria-label="Chapters">
@@ -219,7 +219,8 @@
         <h3>Which countries turn entries into medals?</h3>
         <p class="story">Medal counts reward countries that send big teams. A fairer test of a country's sport system is
           its winrate: the share of its entries (one athlete in one event) that ended with a medal. Each flag is a
-          country, placed by how many entries it has sent since 1896 and how often they won. Individual events are shown
+          country, placed by how many entries it has sent and how often they won; drag the window under the chart
+          to pick the years. Individual events are shown
           first; tick team events to add relays, doubles, boats and team games, where every member of a winning team
           counts as a winning entry.</p>
         <div class="controls">
@@ -244,6 +245,10 @@
         </div>
         <p class="note" id="wc-note"></p>
         <div class="chart" id="wc-chart"></div>
+        <div class="timeline-wrap">
+          <div class="chart" id="wc-timeline"></div>
+          <button type="button" id="wc-years-reset" class="link" hidden>Show every year again</button>
+        </div>
         <p class="story-caption" id="wc-caption"></p>
         <div class="wr-panels">
           <div class="panel wide" id="wc-perf">
@@ -547,10 +552,10 @@
 
   <div id="tooltip" hidden></div>
 
-  <script type="module" src="decor.js?v=20261202i"></script>
-  <script type="module" src="main.js?v=20261202i"></script>
-  <script type="module" src="ages.js?v=20261202i"></script>
-  <script type="module" src="winter.js?v=20261202i"></script>
-  <script type="module" src="winrate.js?v=20261202i"></script>
+  <script type="module" src="decor.js?v=20261202j"></script>
+  <script type="module" src="main.js?v=20261202j"></script>
+  <script type="module" src="ages.js?v=20261202j"></script>
+  <script type="module" src="winter.js?v=20261202j"></script>
+  <script type="module" src="winrate.js?v=20261202j"></script>
 </body>
 </html>

@@ -102,6 +102,16 @@ for key, (col, step) in attrs.items():
 g = e.groupby(["s", "sex", "NOC", "t"]).agg(n=("won", "size"), m=("won", "sum")).reset_index()
 out["attrs"]["country"] = [[int(r.s), int(r.sex), r.NOC, int(r.n), int(r.m), int(r.t)] for r in g.itertuples()]
 out["countries"] = {n: names.get(n, n) for n in sorted(e.NOC.unique())}
+# Part 1's time selector: the same counts per Games year, all sports together: [year, sex, NOC, entries, medals, team].
+g = e.groupby(["Year", "sex", "NOC", "t"]).agg(n=("won", "size"), m=("won", "sum")).reset_index()
+out["countryYears"] = [[int(r.Year), int(r.sex), r.NOC, int(r.n), int(r.m), int(r.t)] for r in g.itertuples()]
+# Flag image for every team that has one: today's ISO flag, or a historical flag from Wikimedia Commons
+# (prep/historical_flags_sources.json). Teams that competed under the Olympic flag keep a text label.
+HIST = {"URS": "x-urs", "GDR": "x-gdr", "YUG": "x-yug", "SCG": "x-scg", "BOH": "x-boh", "UAR": "x-uar", "SAA": "x-saa",
+        "AHO": "x-aho", "VNM": "x-vnm", "MAL": "x-mal", "WIF": "x-wif", "RHO": "x-rho", "YAR": "x-yar", "YMD": "x-ymd",
+        "NBO": "x-nbo", "TCH": "cz", "FRG": "de"}
+out["flags"] = {n: HIST.get(n) or iso2.get(n, "") for n in out["countries"]}
+out["flags"] = {k: v for k, v in out["flags"].items() if v}
 for k, v in out["attrs"].items():
     print("winrate", k, len(v), "cells")
 

@@ -3,14 +3,15 @@
 // reader can resize; a shaded band shows how sure each bin's rate is, and bars underneath show how
 // many entries it rests on. Countries become a bubble chart of entries against winrate.
 import * as d3 from 'https://cdn.jsdelivr.net/npm/d3@7.9.0/+esm';
-import { SEASON_COLOR, hideTip, segButtons, showTip } from './common.js?v=20261202i';
+import { SEASON_COLOR, hideTip, segButtons, showTip } from './common.js?v=20261202j';
 
 const [wr, rio, winterData] = await Promise.all([
   d3.json('data/winrate.json'),
   d3.json('data/rio.json'),
   d3.json('data/winter.json'),
 ]);
-const isoOf = new Map([...rio, ...winterData].filter((d) => d.iso).map((d) => [d.noc, d.iso]));
+// Flag image for each team (today's flag, or a historical one for countries that no longer exist).
+const isoOf = new Map(Object.entries(wr.flags));
 const sports = wr.sports;
 const sportByName = new Map(sports.map((s, i) => [s.name.toLowerCase(), i]));
 
@@ -68,7 +69,7 @@ const COUNTRY_CAPTIONS = {
 
 // One explorer per section: Part 1 shows countries, Part 5 shows height, weight, BMI and age.
 // R is the section's selector; P prefixes the element ids inside it.
-function createWinrate({ root: R, prefix: P, attr }) {
+function createWinrate({ root: R, prefix: P, attr, timeline = false }) {
   const state = {
     attr, who: 'all', sport: null, preset: null,
     bins: Object.fromEntries(Object.entries(ATTRS).map(([k, a]) => [k, a.bin[3]])),
@@ -224,7 +225,9 @@ function createWinrate({ root: R, prefix: P, attr }) {
     const f = d3.format('.1~f');
     return last <= d.x0 ? `${f(d.x0)}${a.unit}` : `${f(d.x0)}–${f(last)}${a.unit}`;
   };
-  const whereText = () => (state.sport == null ? 'across all sports' : `in ${sports[state.sport].name.toLowerCase()}`) + typesText();
+  const yearsText = () => (state.years ? `, ${state.years[0]}–${state.years[1]}` : '');
+  const whereText = () => (state.sport == null ? 'across all sports' : `in ${sports[state.sport].name.toLowerCase()}`) +
+    yearsText() + typesText();
 
   // ---------------- Render ----------------
   function update(dur = 600) {
@@ -235,7 +238,9 @@ function createWinrate({ root: R, prefix: P, attr }) {
     d3.select(`${R} [data-wx="split"]`).property('disabled', state.attr === 'country');
     typeBoxes.property('checked', function () { return state.types.has(+this.dataset.wt); });
     d3.select(`#${P}-caption`).text(state.preset ? PRESETS[state.preset].caption
-      : state.attr === 'country' && state.sport == null && state.who === 'all' ? COUNTRY_CAPTIONS[typesKey()] ?? '' : '');
+      : state.attr === 'country' && state.sport == null && state.who === 'all' && !state.years
+        ? COUNTRY_CAPTIONS[typesKey()] ?? '' : '');
+    if (timeline) drawTimeline();
     // The sport chip doubles as the way back to all sports.
     d3.select(`#${P}-sport-chip`).selectAll('button.chip').data(state.sport == null ? [] : [state.sport]).join('button')
       .attr('class', 'chip').attr('title', 'Back to all sports')
@@ -363,9 +368,71 @@ function createWinrate({ root: R, prefix: P, attr }) {
     renderPerf(cands, data.length > 1 ? 'their group\'s' : `the ${fmtP(data[0].avg)}`, `${a.name} groups with at least ${minPerf} entries`);
   }
 
+  // ---------------- Timeline: drag to pick the years (Part 1 only) ----------------
+  // A strip of bars, one per Games year, sized by entries. d3.brushX lets the reader drag a window,
+  // move it, or resize it from either edge; the window snaps to whole Games when released.
+  let drawTimeline = () => {};
+  if (timeline) {
+    const tw = 940, th = 86, tm = { top: 22, right: 130, bottom: 22, left: 60 };
+    const tsvg = d3.select(`#${P}-timeline`).append('svg').attr('viewBox', [0, 0, tw, th]);
+    const tx = d3.scaleLinear().domain([1894, 2018]).range([tm.left, tw - tm.right]);
+    const ty = d3.scaleLinear().range([th - tm.bottom, tm.top]);
+    const allYears = [...new Set(wr.countryYears.map((c) => c[0]))].sort(d3.ascending);
+    tsvg.append('g').attr('class', 'axis').attr('transform', `translate(0,${th - tm.bottom})`)
+      .call(d3.axisBottom(tx).ticks(12).tickFormat(d3.format('d')).tickSizeOuter(0));
+    const barsG = tsvg.append('g');
+    const label = tsvg.append('text').attr('class', 'timeline-label').attr('x', tm.left).attr('y', 12);
+    tsvg.append('text').attr('class', 'axis-label').attr('x', tw - tm.right + 8).attr('y', th - tm.bottom - 4)
+      .text('entries per Games');
+    const snap = ([a, b]) => {
+      const lo = allYears.find((y) => y >= tx.invert(a)) ?? allYears.at(-1);
+      const hi = [...allYears].reverse().find((y) => y <= tx.invert(b)) ?? allYears[0];
+      return lo <= hi ? [lo, hi] : [hi, lo];
+    };
+    const brush = d3.brushX()
+      .extent([[tm.left, tm.top - 4], [tw - tm.right, th - tm.bottom]])
+      .on('brush', (event) => {
+        if (!event.selection || !event.sourceEvent) return;
+        const [a, b] = snap(event.selection);
+        label.text(`${a}–${b}: release to update the chart`);
+      })
+      .on('end', (event) => {
+        if (!event.sourceEvent) return;  // ignore the brush moves made in code below
+        if (!event.selection) { state.years = null; update(); return; }  // a click clears the window
+        const [a, b] = snap(event.selection);
+        state.years = a === allYears[0] && b === allYears.at(-1) ? null : [a, b];
+        update();
+      });
+    const brushG = tsvg.append('g').attr('class', 'brush').call(brush);
+    d3.select(`#${P}-years-reset`).on('click', () => { state.years = null; update(); });
+
+    drawTimeline = () => {
+      const sex = whoSex();
+      const perYear = d3.rollup(wr.countryYears.filter((c) => state.types.has(c[5]) && (sex == null || c[1] === sex)),
+        (v) => d3.sum(v, (c) => c[3]), (c) => c[0]);
+      const rows = allYears.map((y) => ({ y, n: perYear.get(y) ?? 0 }));
+      ty.domain([0, d3.max(rows, (d) => d.n) || 1]);
+      const inside = (y) => !state.years || (y >= state.years[0] && y <= state.years[1]);
+      barsG.selectAll('rect').data(rows, (d) => d.y)
+        .join('rect')
+        .attr('x', (d) => tx(d.y) - 2.5).attr('width', 5)
+        .attr('y', (d) => ty(d.n)).attr('height', (d) => ty(0) - ty(d.n))
+        .attr('class', (d) => (inside(d.y) ? 'tl-bar on' : 'tl-bar'));
+      const sel = state.years ?? [allYears[0], allYears.at(-1)];
+      brushG.call(brush.move, [tx(sel[0]) - 4, tx(sel[1]) + 4]);
+      label.text(state.years ? `Showing ${sel[0]}–${sel[1]}. Drag the window to move it, or its edges to resize it.`
+        : `Showing every Games, ${sel[0]}–${sel[1]}. Drag the edges of the grey window to narrow it.`);
+      d3.select(`#${P}-years-reset`).attr('hidden', state.years ? null : true);
+    };
+  }
+
   function drawCountries(dur) {
     const sex = whoSex();
-    const cells = filtered('country', sex);
+    // With a timeline, count only the Games inside the brushed years.
+    const cells = timeline
+      ? wr.countryYears.filter((c) => state.types.has(c[5]) && (sex == null || c[1] === sex) &&
+        (!state.years || (c[0] >= state.years[0] && c[0] <= state.years[1])))
+      : filtered('country', sex);
     const all = d3.rollups(cells, (v) => ({ n: d3.sum(v, (c) => c[3]), m: d3.sum(v, (c) => c[4]) }), (c) => c[2])
       .map(([noc, d]) => ({ noc, name: wr.countries[noc] ?? noc, iso: isoOf.get(noc), ...d, p: d.m / d.n }));
     const avg = d3.sum(all, (d) => d.m) / (d3.sum(all, (d) => d.n) || 1);
@@ -511,5 +578,5 @@ function createWinrate({ root: R, prefix: P, attr }) {
   update(0);
   }
 
-createWinrate({ root: '#wincountry', prefix: 'wc', attr: 'country' });
+createWinrate({ root: '#wincountry', prefix: 'wc', attr: 'country', timeline: true });
 createWinrate({ root: '#winrate', prefix: 'wr', attr: 'height' });

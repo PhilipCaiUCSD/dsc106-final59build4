@@ -1,5 +1,5 @@
 import * as d3 from 'https://cdn.jsdelivr.net/npm/d3@7.9.0/+esm';
-import { M, SEASON_COLOR, annotate, drawY, fmtInt, frame, hideTip, segments, showTip } from './common.js?v=20261202i';
+import { M, SEASON_COLOR, annotate, drawY, fmtInt, frame, hideTip, segments, showTip } from './common.js?v=20261202j';
 
 // Part 4: how old Olympians are, overall and by sport.
 // Self-contained: to drop this part, delete this file, its <script> tag, the #ages section, the
