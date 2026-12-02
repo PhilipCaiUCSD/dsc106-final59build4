@@ -7,9 +7,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap">
-  <link rel="stylesheet" href="style.css?v=20261202e">
-  <link rel="stylesheet" href="decor.css?v=20261202e">
-  <link rel="stylesheet" href="build4.css?v=20261202e">
+  <link rel="stylesheet" href="style.css?v=20261202f">
+  <link rel="stylesheet" href="decor.css?v=20261202f">
+  <link rel="stylesheet" href="build4.css?v=20261202f">
 </head>
 <body>
   <nav class="topbar" id="topbar" aria-label="Chapters">
@@ -328,9 +328,9 @@
         in 1936, while women gymnasts got shorter.</p>
       <div class="guess" id="fit">
         <p class="q"><span class="qnum">Your turn</span>
-          <b>Before you look: which Olympic sport is built for you?</b> Enter your height and weight to find the sport
+          <b>Which Olympic sport is built for you?</b> Enter your height and weight to find the sport
           whose average athlete is closest to you, or borrow a famous character's. Nothing you type leaves your browser.</p>
-        <form id="fit-form" class="fit-form">
+        <form id="fit-form" class="fit-form" novalidate>
           <div class="seg" role="group" aria-label="Units">
             <button type="button" data-unit="imperial">Imperial (ft, lb)</button>
             <button type="button" data-unit="metric">Metric (cm, kg)</button>
@@ -347,15 +347,14 @@
           </div>
           <button type="submit" class="primary">Find my sport</button>
         </form>
+        <p class="fit-range" id="fit-range"></p>
         <div class="characters">
           <span class="label">Or try a character:</span>
           <div id="char-list" class="char-list"></div>
         </div>
-        <div class="guess-actions"><button type="button" id="fit-skip" class="link">Skip to the chart</button></div>
         <p class="result" id="fit-result" hidden></p>
       </div>
-      <p class="gate-msg" id="body-gate-msg">Enter a height and weight, or pick a character, to unlock the chart.</p>
-      <div class="gate locked" id="body-gate">
+      <div id="body-gate">
         <p class="story">Each grey dot is one athlete since 1960; the coloured dots are the sport you pick, and the star
           is you (or your character).</p>
         <div class="controls">
@@ -570,11 +569,11 @@
   <div id="tooltip" hidden></div>
 
   <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
-  <script src="decor.js?v=20261202e"></script>
-  <script src="guess.js?v=20261202e"></script>
-  <script src="main.js?v=20261202e"></script>
-  <script src="ages.js?v=20261202e"></script>
-  <script type="module" src="winter.js?v=20261202e"></script>
-  <script type="module" src="winrate.js?v=20261202e"></script>
+  <script src="decor.js?v=20261202f"></script>
+  <script src="guess.js?v=20261202f"></script>
+  <script src="main.js?v=20261202f"></script>
+  <script src="ages.js?v=20261202f"></script>
+  <script type="module" src="winter.js?v=20261202f"></script>
+  <script type="module" src="winrate.js?v=20261202f"></script>
 </body>
 </html>

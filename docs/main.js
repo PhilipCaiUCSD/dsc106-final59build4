@@ -805,6 +805,39 @@ function bodyChart(bodies) {
     d3.select("#fit-kg").property("value", okW ? Math.round(w) : "");
     d3.select("#fit-lb").property("value", okW ? Math.round(w / LB) : "");
   }
+  // The heights and weights the data covers, for each sex. Entries outside them can't be matched fairly,
+  // so the form shows the range, flags values outside it as they are typed, and rejects them.
+  const RANGE = [0, 1].map(sex => {
+    const cells = bodies.cells.filter(c => c[1] === sex);
+    return { h: d3.extent(cells, c => c[3]), w: d3.extent(cells, c => c[4]) };
+  });
+  const inRange = (h, w, sex) => h >= RANGE[sex].h[0] && h <= RANGE[sex].h[1] && w >= RANGE[sex].w[0] && w <= RANGE[sex].w[1];
+  function showRange() {
+    const r = RANGE[state.sex];
+    const [hLo, hHi] = r.h, [wLo, wHi] = r.w;
+    // Limits in display units, rounded inward so every allowed value is inside the data.
+    const lbLo = Math.ceil(wLo / LB), lbHi = Math.floor(wHi / LB);
+    d3.select("#fit-cm").attr("min", hLo).attr("max", hHi);
+    d3.select("#fit-kg").attr("min", wLo).attr("max", wHi);
+    d3.select("#fit-ft").attr("min", toFeet(hLo)[0]).attr("max", toFeet(hHi)[0]);
+    d3.select("#fit-lb").attr("min", lbLo).attr("max", lbHi);
+    const hTxt = fitUnit === "metric" ? `${hLo} to ${hHi} cm` : `${feetText(hLo)} to ${feetText(hHi)}`;
+    const wTxt = fitUnit === "metric" ? `${wLo} to ${wHi} kg` : `${lbLo} to ${lbHi} lb`;
+    d3.select("#fit-range").html(`Olympic ${SEX[state.sex]} in the data range from <b>${hTxt}</b> and <b>${wTxt}</b>. ` +
+      "Enter values in that range.");
+    checkTyped();
+  }
+  // Mark a field red while what is typed falls outside the data.
+  function checkTyped() {
+    const { h, w } = readInputs(), r = RANGE[state.sex];
+    const badH = Number.isFinite(h) && (h < r.h[0] - 0.5 || h > r.h[1] + 0.5);
+    const badW = Number.isFinite(w) && (w < r.w[0] - 0.5 || w > r.w[1] + 0.5);
+    d3.selectAll("#fit-cm, #fit-ft, #fit-in").classed("out-of-range", badH);
+    d3.selectAll("#fit-kg, #fit-lb").classed("out-of-range", badW);
+    d3.select("#fit-range").classed("warn", badH || badW);
+  }
+  d3.selectAll("#fit-form input").on("input", checkTyped);
+
   const unitMark = segButtons("#fit [data-unit]", "unit", u => {
     const typed = readInputs();
     fitUnit = u;
@@ -812,20 +845,16 @@ function bodyChart(bodies) {
     d3.selectAll("#fit .imperial").attr("hidden", u === "imperial" ? null : true);
     unitMark(u);
     fillInputs(typed.h, typed.w);
+    showRange();
     if (you) findMatch(lastWho);  // restate the result in the new units
   });
   unitMark("imperial");
   const fmtH = cm => fitUnit === "metric" ? `${Math.round(cm)} cm` : (([f, i]) => `${f}\u2032${i}\u2033`)(toFeet(cm));
   const fmtW = kg => fitUnit === "metric" ? `${Math.round(kg)} kg` : `${Math.round(kg / LB)} lb`;
 
-  const unlock = () => {
-    d3.select("#body-gate").classed("locked", false);
-    d3.select("#body-gate-msg").attr("hidden", true);
-  };
-  d3.select("#fit-skip").on("click", unlock);
-
   // Characters the reader can borrow a body from. Figures are the commonly listed ones, approximate.
-  d3.select("#char-list").selectAll("button").data(CHARACTERS).join("button").attr("type", "button").attr("class", "char")
+  // Only characters inside the data's range for their sex are offered.
+  d3.select("#char-list").selectAll("button").data(CHARACTERS.filter(c => inRange(c.h, c.w, c.sex))).join("button").attr("type", "button").attr("class", "char")
     .html(d => `<b>${d.name}</b><span>${d.from}</span>`)
     .attr("title", d => `${feetText(d.h)} · ${Math.round(d.w / LB)} lb (${d.h} cm · ${d.w} kg)`)
     .on("click", function (event, d) {
@@ -840,8 +869,11 @@ function bodyChart(bodies) {
     lastWho = character;
     const { h, w } = character ?? readInputs();
     const out = d3.select("#fit-result").attr("hidden", null);
-    if (!(h >= 120 && h <= 240 && w >= 30 && w <= 220)) {
-      out.html("Enter a height between 120 and 240 cm (3\u203211\u2033 to 7\u203210\u2033) and a weight between 30 and 220 kg (66 to 485 lb).");
+    // Typed values are rounded to the nearest cm and kg before checking, as the data is.
+    if (!inRange(Math.round(h), Math.round(w), state.sex)) {
+      showRange();
+      out.html(`That is outside the data. ${d3.select("#fit-range").html()}` +
+        (character ? " Or switch Women/Men." : ""));
       return;
     }
     if (!character) d3.selectAll("#char-list .char").classed("on", false);
@@ -853,7 +885,6 @@ function bodyChart(bodies) {
     const { near, far } = matchYou(centroids());
     state.sport = near.s;
     update();
-    unlock();
     const who = state.sex ? "man" : "woman";
     const subject = character
       ? `<b>${character.name}</b> (${character.from}; ${fmtH(h)}, ${fmtW(w)}) is`
@@ -870,7 +901,8 @@ function bodyChart(bodies) {
   }
   d3.select("#fit-form").on("submit", event => { event.preventDefault(); findMatch(); });
   // Re-match when the reader switches between women and men.
-  d3.selectAll("#bodies [data-sex]").on("click.fit", () => { if (you) findMatch(lastWho); });
+  d3.selectAll("#bodies [data-sex]").on("click.fit", () => { showRange(); if (you) findMatch(lastWho); });
+  showRange();
 
   // Side panel: the selected sport's average height at each Games, against all sports.
   const TW = 340, TH = 250, TM = { t: 14, r: 70, b: 28, l: 40 };

@@ -121,3 +121,6 @@ table.perf td.n { color: var(--muted); font-size: 12px; font-variant-numeric: ta
 #winter .picks { display: block; margin-top: 6px; }
 #winter .picks span { display: block; }
 #winter .country-label { pointer-events: none; }
+.fit-range { font-size: 13px; color: var(--muted); margin: 8px 0 0; }
+.fit-range.warn { color: #c2410c; }
+.fit-form input.out-of-range { border-color: #d6455d; background: #fff4f5; }

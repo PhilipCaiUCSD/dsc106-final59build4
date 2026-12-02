@@ -179,5 +179,7 @@ function ageSection(data) {
       `${cur.season.toLowerCase()} Olympian (${fmtAge(bLast.age)}).`;
   }
 
+  // Start with two contrasting sports switched on.
+  ["Gymnastics|F", "Basketball|M"].forEach(add);
   update();
 }
