@@ -7,9 +7,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap">
-  <link rel="stylesheet" href="style.css?v=20261202f">
-  <link rel="stylesheet" href="decor.css?v=20261202f">
-  <link rel="stylesheet" href="build4.css?v=20261202f">
+  <link rel="stylesheet" href="style.css?v=20261202g">
+  <link rel="stylesheet" href="decor.css?v=20261202g">
+  <link rel="stylesheet" href="build4.css?v=20261202g">
 </head>
 <body>
   <nav class="topbar" id="topbar" aria-label="Chapters">
@@ -234,12 +234,6 @@
           </div>
         </div>
         <div class="controls">
-          <form id="wc-sport-form" class="search-form">
-            <input id="wc-sport" list="wc-sport-list" placeholder="Search a sport…" aria-label="Sport" autocomplete="off">
-            <datalist id="wc-sport-list"></datalist>
-            <button type="submit">Filter</button>
-          </form>
-          <div id="wc-sport-chip" class="chips"></div>
           <div class="seg" id="wc-min-wrap" role="group" aria-label="Minimum entries">
             <span class="label">Entries:</span>
             <button data-wmin="100">≥100</button>
@@ -252,26 +246,13 @@
         <div class="chart" id="wc-chart"></div>
         <p class="story-caption" id="wc-caption"></p>
         <div class="wr-panels">
-          <div class="panel" id="wc-perf">
+          <div class="panel wide" id="wc-perf">
             <h3>Over- and underperformers</h3>
             <p class="note" id="wc-perf-note"></p>
             <div class="perf-cols">
               <table class="perf over"><thead><tr><th>Overperformers</th><th>Winrate</th><th>Entries</th></tr></thead><tbody></tbody></table>
               <table class="perf under"><thead><tr><th>Underperformers</th><th>Winrate</th><th>Entries</th></tr></thead><tbody></tbody></table>
             </div>
-          </div>
-          <div class="panel">
-            <div class="panel-head">
-              <h3>Sport breakdown</h3>
-              <div class="seg small" role="group" aria-label="Sort sports">
-                <button data-wsort="entries" class="on">Most entries</button>
-                <button data-wsort="rate">Top winrate</button>
-                <button data-wsort="name">A–Z</button>
-              </div>
-            </div>
-            <p class="note">Click a sport to see its countries.</p>
-            <div id="wc-list" class="wr-list"></div>
-            <button type="button" id="wc-more" class="more">View all sports</button>
           </div>
         </div>
       </div>
@@ -507,11 +488,11 @@
       <h2>120 years of optimization</h2>
       <div class="takeaway-head">
         <p class="big-takeaway">The Games opened up to the world. <span>Then winning became a science.</span></p>
-        <div class="podium" aria-hidden="true">
-          <div class="step s2"><i class="medal silver"></i><span>2</span></div>
-          <div class="step s1"><i class="medal gold"></i><span>1</span></div>
-          <div class="step s3"><i class="medal bronze"></i><span>3</span></div>
-        </div>
+        <figure class="podium-photo">
+          <img src="img/web/podium-sochi-2014.jpg" alt="Three American freestyle skiers wave bouquets from the podium in the snow at Sochi 2014" loading="lazy">
+          <figcaption>Sochi 2014: the United States sweeps men's ski slopestyle, a sport added only that year.
+            <span>Photo via TIME.</span></figcaption>
+        </figure>
       </div>
       <p class="story">Every part of this story is the same change seen from a different angle. As more countries and
         more women arrived, each medal got harder to win, and everything about winning was optimized: countries built
@@ -569,11 +550,11 @@
   <div id="tooltip" hidden></div>
 
   <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
-  <script src="decor.js?v=20261202f"></script>
-  <script src="guess.js?v=20261202f"></script>
-  <script src="main.js?v=20261202f"></script>
-  <script src="ages.js?v=20261202f"></script>
-  <script type="module" src="winter.js?v=20261202f"></script>
-  <script type="module" src="winrate.js?v=20261202f"></script>
+  <script src="decor.js?v=20261202g"></script>
+  <script src="guess.js?v=20261202g"></script>
+  <script src="main.js?v=20261202g"></script>
+  <script src="ages.js?v=20261202g"></script>
+  <script type="module" src="winter.js?v=20261202g"></script>
+  <script type="module" src="winrate.js?v=20261202g"></script>
 </body>
 </html>

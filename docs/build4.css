@@ -124,3 +124,13 @@ table.perf td.n { color: var(--muted); font-size: 12px; font-variant-numeric: ta
 .fit-range { font-size: 13px; color: var(--muted); margin: 8px 0 0; }
 .fit-range.warn { color: #c2410c; }
 .fit-form input.out-of-range { border-color: #d6455d; background: #fff4f5; }
+/* Part 1 country explorer: one full-width panel with the two tables side by side */
+.wr-panels .panel.wide { grid-column: 1 / -1; }
+.panel.wide .perf-cols { grid-template-columns: 1fr 1fr; gap: 24px; }
+@media (max-width: 760px) { .panel.wide .perf-cols { grid-template-columns: 1fr; } }
+/* Takeaways: a real podium photo in place of the drawn podium */
+.podium-photo { flex: 0 1 360px; margin: 0; }
+.podium-photo img { width: 100%; display: block; border-radius: 8px; box-shadow: 0 10px 30px rgba(0,0,0,.45); }
+.podium-photo figcaption { font-size: 12px; color: #a9b8cf; margin-top: 8px; line-height: 1.4; }
+.podium-photo figcaption span { display: block; color: #7f90aa; font-size: 11px; margin-top: 2px; }
+.takeaway-head { align-items: center; }
