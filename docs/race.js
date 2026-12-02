@@ -2,7 +2,7 @@
 // at each Games. Bars slide to their new place on every step: newcomers rise from below the chart and
 // countries that drop out slide away, while a counter shows how many countries took part.
 import * as d3 from 'https://cdn.jsdelivr.net/npm/d3@7.9.0/+esm';
-import { SEASON_COLOR, cityOf, fmtInt, segButtons } from './common.js?v=20261202n';
+import { SEASON_COLOR, cityOf, fmtInt, segButtons } from './common.js?v=20261202o';
 
 const data = await d3.json('data/participation.json');
 
@@ -10,7 +10,7 @@ const width = 940;
 const height = 470;
 const margin = { top: 34, right: 120, bottom: 16, left: 210 };
 const TOP = 10;
-const STEP = 1100;  // ms per Games while playing
+const STEP = 1800;  // ms per Games while playing
 const K = 8;        // in-between steps per Games, so overtakes happen gradually rather than all at once
 const state = { season: 'Summer', measure: 'entries', frame: 0, timer: null };
 
