@@ -2,7 +2,7 @@
 // at each Games. Bars slide to their new place on every step: newcomers rise from below the chart and
 // countries that drop out slide away, while a counter shows how many countries took part.
 import * as d3 from 'https://cdn.jsdelivr.net/npm/d3@7.9.0/+esm';
-import { SEASON_COLOR, cityOf, fmtInt, segButtons } from './common.js?v=20261202t';
+import { SEASON_COLOR, cityOf, fmtInt, segButtons } from './common.js?v=20261202u';
 
 const data = await d3.json('data/participation.json');
 
@@ -42,7 +42,8 @@ const valuesAt = (g) => {
 function ranked(a, b = a, t = 0) {
   const va = valuesAt(a), vb = valuesAt(b);
   const nocs = new Set([...va.keys(), ...vb.keys()]);
-  return [...nocs].map((noc) => ({ noc, v: (va.get(noc) ?? 0) * (1 - t) + (vb.get(noc) ?? 0) * t }))
+  // v moves gradually (it sizes and orders the bars); actual is the real count at the Games being shown.
+  return [...nocs].map((noc) => ({ noc, v: (va.get(noc) ?? 0) * (1 - t) + (vb.get(noc) ?? 0) * t, actual: vb.get(noc) ?? null }))
     .filter((d) => d.v > 0)
     .sort((p, q) => q.v - p.v).slice(0, TOP).map((d, rank) => ({ ...d, rank }));
 }
@@ -59,7 +60,6 @@ function show(dur) {
 }
 d3.select('#race-play').on('click', () => (state.timer ? stop() : play()));
 
-let shown = new Map();  // noc -> value currently drawn, so numbers count smoothly to the next Games
 function render(top, g, dur) {
   markSeason(state.season);
   markMeasure(state.measure);
@@ -94,13 +94,10 @@ function render(top, g, dur) {
     .attr('opacity', 1)
     .attr('transform', (d) => `translate(0,${y(d.rank)})`)
     .call((tr) => tr.select('rect').attr('width', (d) => x(d.v) - x(0)))
-    .call((tr) => tr.select('.race-value').attr('x', (d) => x(d.v) + 6)
-      .tween('text', function (d) {
-        const from = shown.get(d.noc) ?? 0, to = d.v, node = this;
-        const i = d3.interpolateRound(from, to);
-        return (u) => { node.textContent = fmtInt(i(u)); };
-      }));
-  shown = new Map(top.map((d) => [d.noc, d.v]));
+    .call((tr) => tr.select('.race-value').attr('x', (d) => x(d.v) + 6));
+  // The number jumps straight to the real count for the Games in the label (blank if the country
+  // didn't take part), instead of counting through in-between values with the bar.
+  barsG.selectAll('g.race-bar:not(.leaving)').select('.race-value').text((d) => (d.actual ? fmtInt(d.actual) : ''));
 
   yearLabel.text(`${g.year}`).attr('fill', SEASON_COLOR[state.season]);
   countLabel.text(`${cityOf(g)} · ${g.countries} countries · ${fmtInt(g.athletes)} athletes`);
