@@ -1,7 +1,9 @@
+import * as d3 from 'https://cdn.jsdelivr.net/npm/d3@7.9.0/+esm';
+import { M, SEASON_COLOR, annotate, drawY, fmtInt, frame, hideTip, segments, showTip } from './common.js?v=20261202i';
+
 // Part 4: how old Olympians are, overall and by sport.
 // Self-contained: to drop this part, delete this file, its <script> tag, the #ages section, the
-// "4 Ages" links in the two navs, and data/ages.json. Uses main.js helpers (frame, drawY, annotate,
-// segments, showTip, SEASON_COLOR, ...).
+// "4 Ages" links in the two navs, and data/ages.json. Imports the shared helpers from common.js.
 //
 // Default view: the average age of every Summer and every Winter Olympian. Readers add sports
 // (one line per sport and sex) from the Try examples or the search box, and remove them as chips.
@@ -11,10 +13,13 @@ const fmtAge = d3.format(".1f");
 // Sport colours, avoiding the orange and blue already used for All summer / All winter.
 const AGE_PALETTE = ["#7a3fb0", "#d62728", "#2ca02c", "#e377c2", "#8c564b", "#17becf"];
 
-d3.json("data/ages.json").then(ageSection).catch(err => {
-  console.error("ages:", err);
-  d3.select("#age-chart").append("p").attr("class", "note").text("The age data failed to load.");
-});
+try {
+  const ageData = await d3.json('data/ages.json');
+  ageSection(ageData);
+} catch (error) {
+  console.error('Error loading age data:', error);
+  d3.select('#age-chart').append('p').attr('class', 'note').text('The age data failed to load.');
+}
 
 function ageSection(data) {
   if (!document.getElementById("ages")) return;

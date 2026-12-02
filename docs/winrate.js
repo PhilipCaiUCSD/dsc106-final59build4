@@ -3,6 +3,7 @@
 // reader can resize; a shaded band shows how sure each bin's rate is, and bars underneath show how
 // many entries it rests on. Countries become a bubble chart of entries against winrate.
 import * as d3 from 'https://cdn.jsdelivr.net/npm/d3@7.9.0/+esm';
+import { SEASON_COLOR, hideTip, segButtons, showTip } from './common.js?v=20261202i';
 
 const [wr, rio, winterData] = await Promise.all([
   d3.json('data/winrate.json'),

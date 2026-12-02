@@ -1,11 +1,14 @@
+import * as d3 from 'https://cdn.jsdelivr.net/npm/d3@7.9.0/+esm';
+import { SEASON_COLOR, W, annotate, drawY, fmtInt, fmtPct, frame, hideTip, showTip } from './common.js?v=20261202i';
+import { celebrate } from './decor.js?v=20261202i';
+
 // Guess-then-reveal interactions. Each one asks the reader to commit to a guess before the data
 // is shown, then records the guess so the takeaways can compare it with what really happened.
-// Loaded before main.js; uses its helpers (frame, drawY, annotate, SEASON_COLOR, fmtPct, ...) at call time.
 
-const GUESSES = {};
+export const GUESSES = {};
 const GOLD = "#c9a227";
 
-function renderScore() {
+export function renderScore() {
   const rows = [
     ["Countries that won a medal in Rio", GUESSES.nations, d => `${d.guess} of ${d.total}`, d => `${d.actual} of ${d.total}`],
     ["Soviet medals at Moscow 1980", GUESSES.boycott, d => fmtInt(d.guess), d => fmtInt(d.actual)],
@@ -70,11 +73,11 @@ function afterReveal(cardId, g) {
   const result = document.querySelector(`${cardId} .result`);
   const [title, sub] = TIER_TEXT[t];
   result.insertAdjacentHTML("afterbegin", `<span class="grade grade-${t}"><b>${title}</b> · ${sub}</span> `);
-  if (t !== "none" && typeof celebrate === "function") celebrate(result, t);
+  if (t !== "none") celebrate(result, t);
 }
 
 // ---------------- Guess 1. Draw the women's share line ----------------
-function drawItChart(games) {
+export function drawItChart(games) {
   const summer = games.filter(g => g.Season === "Summer");
   const known = summer.filter(g => g.Year <= 1936).map(g => ({ Year: g.Year, v: g.womenShare }));
   const truth = summer.filter(g => g.Year > 1936).map(g => ({ Year: g.Year, v: g.womenShare }));
@@ -202,7 +205,7 @@ function drawItChart(games) {
 // ordered by team size, so the empty tail does not give the answer away). The slider marks how far down
 // the table the reader thinks the medals reached.
 const flagSrc = iso => `img/web/flags/${iso}.png`;
-function medalGuess(games, rio) {
+export function medalGuess(games, rio) {
   const g16 = games.find(g => g.Year === 2016 && g.Season === "Summer");
   const total = rio.length, actual = rio.filter(r => r.total > 0).length;
   const COLS = 23, CW = 39, CH = 31, FW = 33, FH = 22;
@@ -288,7 +291,7 @@ function medalGuess(games, rio) {
 }
 
 // ---------------- Guess 3. The 1980 boycott ----------------
-function boycottQuiz(medals) {
+export function boycottQuiz(medals) {
   const total = (noc, year) => medals.rows.find(r => r.Season === "Summer" && r.NOC === noc && r.Year === year)?.total ?? 0;
   const before = total("URS", 1976), actual = total("URS", 1980);
   const usBefore = total("USA", 1976), usAfter = total("USA", 1984);

@@ -1,9 +1,10 @@
+import * as d3 from 'https://cdn.jsdelivr.net/npm/d3@7.9.0/+esm';
 // Decoration and motion: the hero animation, sticky chapter bar, scroll reveals, line draw-on,
 // and medal confetti. All of it is cosmetic: the page works without it, and motion is skipped
 // for readers who ask their system for reduced motion.
 const REDUCED = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-function decorInit() {
+export function decorInit() {
   topbar();
   scrollReveal();
   chartDrawOn();
@@ -123,7 +124,7 @@ function drawOn(el) {
 }
 
 // ---------------- Confetti for a medal-worthy guess ----------------
-function celebrate(anchor, tier) {
+export function celebrate(anchor, tier) {
   if (!anchor) return;
   anchor.insertAdjacentHTML("afterbegin", `<span class="medal big ${tier} pop" aria-hidden="true"></span>`);
   if (REDUCED) return;
