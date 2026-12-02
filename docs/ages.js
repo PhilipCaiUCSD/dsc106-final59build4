@@ -1,9 +1,9 @@
 import * as d3 from 'https://cdn.jsdelivr.net/npm/d3@7.9.0/+esm';
-import { M, SEASON_COLOR, annotate, drawY, fmtInt, frame, hideTip, segments, showTip } from './common.js?v=20261202k';
+import { M, SEASON_COLOR, annotate, drawY, fmtInt, frame, hideTip, segments, showTip } from './common.js?v=20261202l';
 
-// Part 4: how old Olympians are, overall and by sport.
-// Self-contained: to drop this part, delete this file, its <script> tag, the #ages section, the
-// "4 Ages" links in the two navs, and data/ages.json. Imports the shared helpers from common.js.
+// Part 3 (ages): how old Olympians are, overall and by sport.
+// Self-contained: to drop it, delete this file, its <script> tag, the #ages block in Part 3, and
+// data/ages.json. Imports the shared helpers from common.js.
 //
 // Default view: the average age of every Summer and every Winter Olympian. Readers add sports
 // (one line per sport and sex) from the Try examples or the search box, and remove them as chips.

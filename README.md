@@ -1,46 +1,58 @@
-# Visualizing Historic Olympic Trends (DSC 106 Final Project, Team 59)
+# 120 Years of the Olympics: How the Games Evolved to Be Won
 
-Interactive D3 explorable of 120 years of Olympic history: who competes, and who wins the medals.
+DSC 106 Final Project, Team 59 (Philip Cai, Vidit Batta, Rayaan Ahmed).
+Live site: https://philipcaiucsd.github.io/dsc106-final59build4/
 
-- Data: [120 years of Olympic history: athletes and results](https://www.kaggle.com/datasets/heesoo37/120-years-of-olympic-history-athletes-and-results)
-  (mirrored by its author at github.com/rgriff23/Olympic_history)
+An interactive D3 story about how the Olympics turned from a small amateur meet into a competition optimized
+at every level. Readers make three guesses along the way; each one earns a gold, silver, bronze or no medal,
+and a scorecard at the end compares their guesses with the data.
 
-## Layout
+## Features
 
-- `prep/prepare_data.py`: turns `raw/athlete_events.csv` and `raw/noc_regions.csv` into `docs/data/games.json` and `docs/data/medals.json`
-- `docs/`: the page (GitHub Pages serves this folder)
+**Part 1 · Countries**
+- *Guess 1:* how many of Rio 2016's 207 countries won a medal, guessed on a grid of flags in medal-table order.
+- How widely the medals spread: countries that won a medal, and the top 10's share, at every Games.
+- *Guess 2:* the Soviet medal count at the boycotted Moscow 1980 Games.
+- Every country's medals since 1896: add countries, switch Summer/Winter and medal types, and measure by
+  count, share of all medals, change since a chosen Games, or rank. Stories: the Cold War race, medals
+  changing hands, home advantage, Norway's winter reign.
+- Small Countries, Big Winners: medals against population (per million people or total), Winter vs Summer,
+  with a search box to find any country.
+- Which countries turn entries into medals: a flag bubble chart of entries against winrate, filterable by
+  individual/team events and sex, with a draggable year window and over/underperformer tables.
 
-## Rebuild the data
+**Part 2 · Participation**
+- *Guess 3:* draw how the share of women Olympians changed from 1948 to 2016, then see the real line.
+- Athletes, women's share and countries at every Games.
 
-```bash
-mkdir -p raw
-curl -L https://raw.githubusercontent.com/rgriff23/Olympic_history/master/data/athlete_events.csv -o raw/athlete_events.csv
-curl -L https://raw.githubusercontent.com/rgriff23/Olympic_history/master/data/noc_regions.csv -o raw/noc_regions.csv
-python3 prep/prepare_data.py
-```
+**Part 3 · Traits: What does a winner look like?**
+- Enter your height and weight (imperial or metric), or pick a TV or film character, to find the sport whose
+  average athlete is built most like you. The form shows and enforces the range in the data.
+- Scatter plot of every athlete since 1960 with each sport's average, a height trend per sport, and a Play
+  button that steps through five Games at a time to show sports pulling away from the average body.
+- How old is an Olympian: average age per Games, overall and for any sport.
+- Which traits pay off: winrate curves by height, weight, BMI or age, with adjustable bins, a 95% interval
+  band, sport search, women vs men, preset scenarios, and a sortable sport breakdown.
 
-Run locally: `cd docs && python3 -m http.server 8000`, then open http://localhost:8000
+**Takeaways:** the main message, your scorecard and medal haul, and six takeaways. Numbered footnotes and
+credits are at the bottom of the page.
 
-## `guess-reveal` build
+## Code
 
-An alternate version of the page (branch `guess-reveal`) that asks the reader to commit to a guess before each
-reveal, modelled on past award-winning DSC 106 projects:
+- `docs/`: the site (GitHub Pages serves this folder). Every script is an ES module that imports D3 from the
+  CDN: `common.js` (shared helpers), `main.js` (Parts 1–3 charts), `guess.js` (the guesses and scorecard),
+  `ages.js`, `winter.js`, `winrate.js`, and `decor.js` (banner, chapter bar, scroll motion, confetti).
+- `prep/`: Python scripts that build `docs/data/*.json` from the Kaggle data.
 
-1. **Draw it:** sketch how the share of women Olympians changed from 1948 to 2016, then see the real line and the gap.
-2. **Unit chart:** guess how many of Rio's 207 countries won a medal; the spread chart stays blurred until you answer.
-3. **Boycott:** guess the Soviet medal count at Moscow 1980, which then loads the Cold War story in the medal chart.
-4. **Where would you fit?:** enter your height and weight to find the sport whose average athlete is closest to you.
+## Data
 
-A scorecard in the Takeaways compares every guess with the data. The guess logic is in `docs/guess.js`.
+- [120 years of Olympic history: athletes and results](https://www.kaggle.com/datasets/heesoo37/120-years-of-olympic-history-athletes-and-results)
+  (Kaggle; mirrored by its author at github.com/rgriff23/Olympic_history).
+- Population: World Bank (SP.POP.TOTL, 2010). Country codes: github.com/datasets/country-codes.
+- Flags: flagcdn.com, and Wikimedia Commons for countries that no longer exist.
 
-## build3: decoration and motion
+To rebuild the data, put `athlete_events.csv` and `noc_regions.csv` in `raw/`, then run
+`python3 prep/prepare_data.py`, `python3 prep/prepare_ages.py`, and
+`python3 prep/prepare_build4.py raw <folder with country-codes.csv and pop2010.json>`.
 
-Built on the `guess-reveal` build, adding `docs/decor.js` and `docs/decor.css`:
-
-- Title banner with a drag-to-compare panel, Athens 1896 vs. Rio 2016. It shows photos from `docs/img/athens1896.jpg`
-  and `docs/img/rio2016.jpg` when present (credits go in `PHOTO_CREDITS` in `decor.js`); otherwise each side draws
-  its athletes to scale, one dot each. It uses only numbers already stated in the intro, so no guess is spoiled.
-- Sticky chapter bar with reading progress, chapter numerals, and full-width colour bands per chapter.
-- Content slides in on scroll; chart lines draw themselves the first time they are seen.
-- Guesses earn gold (within 15%) or silver (within 35%) medals with confetti; the scorecard tallies your medal haul.
-- Podium finale in the takeaways. All motion is turned off for readers with "reduce motion" set.
+Run locally: `cd docs && python3 -m http.server 8000`, then open http://localhost:8000.

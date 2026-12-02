@@ -154,3 +154,17 @@ footer ol.footnotes li:target { background: rgba(242,210,92,.12); border-radius:
 footer ul.credits li b { color: #c3d0e3; }
 .fn-back { text-decoration: none; margin-left: 2px; }
 @media (max-width: 760px) { footer .footer-cols { grid-template-columns: 1fr; } }
+/* Part 3 holds three subsections: bodies, ages, winrate */
+.sub-title { font-size: 22px; margin: 18px 0 6px; }
+#bodies .subviz { border-top-color: var(--line); margin-top: 44px; }
+#bodies .subviz > .sub-title { margin-top: 0; }
+/* Part 3 animation through time */
+.play-btn { padding: 6px 14px; border: 1px solid var(--accent); border-radius: 6px; background: var(--accent); color: #fff; cursor: pointer; font-weight: 600; }
+.play-btn:disabled { opacity: .6; cursor: wait; }
+#body-frame { width: 220px; }
+.window-label { font-family: var(--display); font-size: 30px; font-weight: 800; fill: #1d1d1f; opacity: .8; }
+.anim .trail { fill: none; stroke-width: 3; stroke-linecap: round; opacity: 1; }
+.anim .track circle { stroke: #fff; stroke-width: 2; }
+.anim .track text { font-size: 12px; font-weight: 700; paint-order: stroke; stroke: #fff; stroke-width: 3px; }
+.anim .past { stroke: #fff; stroke-width: 1.2; }
+#body-window-text:empty { display: none; }

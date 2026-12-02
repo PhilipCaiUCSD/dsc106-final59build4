@@ -121,3 +121,25 @@ json.dump(out, open("docs/data/winrate.json", "w"), separators=(",", ":"))
 codes = sorted({r["iso"] for r in rio_out + winter_out if r["iso"]})
 open("prep/flags.txt", "w").write("\n".join(codes) + "\n")
 print("flags needed:", len(codes))
+
+# ---------- Body types by Games, for the Part 3 animation ----------
+# One row per athlete per Games per sport (measured athletes, 1960 on), stored as counts per
+# (sport, sex, medal, height, weight, Games). Sport numbers match docs/data/bodies.json.
+body_sports = [s["name"] for s in json.load(open("docs/data/bodies.json"))["sports"]]
+bix = {s: i for i, s in enumerate(body_sports)}
+bm = ev[(ev.Year >= 1960) & ev.Sport.isin(bix)].dropna(subset=["Height", "Weight"]).copy()
+bm["medal"] = bm.Medal.notna()
+bm = (bm.groupby(["ID", "Games", "Sport"], as_index=False)
+      .agg(Sex=("Sex", "first"), h=("Height", "first"), w=("Weight", "first"), Year=("Year", "first"),
+           Season=("Season", "first"), medal=("medal", "max")))
+bm["h"] = bm.h.round().astype(int)
+bm["w"] = bm.w.round().astype(int)
+games = sorted({(int(y), s) for y, s in zip(bm.Year, bm.Season)})
+gix = {g: i for i, g in enumerate(games)}
+bm["g"] = [gix[(int(y), s)] for y, s in zip(bm.Year, bm.Season)]
+bc = bm.groupby(["Sport", "Sex", "medal", "h", "w", "g"]).size().reset_index(name="n")
+json.dump({"games": [{"year": y, "season": s} for y, s in games],
+           "cells": [[bix[r.Sport], int(r.Sex == "M"), int(r.medal), int(r.h), int(r.w), int(r.n), int(r.g)]
+                     for r in bc.itertuples()]},
+          open("docs/data/body_years.json", "w"), separators=(",", ":"))
+print("body_years: rows", len(bm), "cells", len(bc), "games", len(games))

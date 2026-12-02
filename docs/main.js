@@ -2,9 +2,9 @@
 // Part 1: how widely the medals spread, and who wins them. Part 2: who goes to the Games.
 // Part 3: body types by sport.
 import * as d3 from 'https://cdn.jsdelivr.net/npm/d3@7.9.0/+esm';
-import { H, M, MEASURES, PALETTE, SEASON_COLOR, W, annotate, cityOf, drawY, fmtInt, fmtPct, frame, hideTip, segButtons, segments, setXDomain, showTip } from './common.js?v=20261202k';
-import { GUESSES, boycottQuiz, drawItChart, medalGuess, renderScore } from './guess.js?v=20261202k';
-import { decorInit } from './decor.js?v=20261202k';
+import { H, M, MEASURES, PALETTE, SEASON_COLOR, W, annotate, cityOf, drawY, fmtInt, fmtPct, frame, hideTip, segButtons, segments, setXDomain, showTip } from './common.js?v=20261202l';
+import { GUESSES, boycottQuiz, drawItChart, medalGuess, renderScore } from './guess.js?v=20261202l';
+import { decorInit } from './decor.js?v=20261202l';
 
 // ---------------- Part 2. Who goes to the Games ----------------
 // Notes are placed on Summer Games (offsets in px from the point).
@@ -578,15 +578,136 @@ function bodyChart(bodies) {
     x.ticks(9).forEach(t => { ctx.moveTo(x(t), BM.t); ctx.lineTo(x(t), BH - BM.b); });
     y.ticks(7).forEach(t => { ctx.moveTo(BM.l, y(t)); ctx.lineTo(BW - BM.r, y(t)); });
     ctx.stroke();
-    ctx.fillStyle = "rgba(105,105,115,0.10)";
-    for (const d of dots[state.sex]) ctx.fillRect(d.px - 0.9, d.py - 0.9, 1.8, 1.8);
+    // In animation mode only the athletes at the five Games in the current window are drawn.
+    const inWindow = anim.on ? new Set(currentWindow().map(g => g.i)) : null;
+    const pool = anim.on ? anim.dots[state.sex].filter(d => inWindow.has(d.g)) : dots[state.sex];
+    ctx.fillStyle = anim.on ? "rgba(105,105,115,0.16)" : "rgba(105,105,115,0.10)";
+    for (const d of pool) ctx.fillRect(d.px - 0.9, d.py - 0.9, 1.8, 1.8);
     const color = SEASON_COLOR[sports[state.sport].season];
-    ctx.fillStyle = d3.color(color).copy({ opacity: 0.5 }).formatRgb();
-    for (const d of dots[state.sex]) {
+    ctx.fillStyle = d3.color(color).copy({ opacity: anim.on ? 0.7 : 0.5 }).formatRgb();
+    for (const d of pool) {
       if (d.s === state.sport && (!state.medalOnly || d.med)) ctx.fillRect(d.px - 1.3, d.py - 1.3, 2.6, 2.6);
     }
     ctx.restore();
   }
+
+  // ---------------- Through time: five consecutive Games at a time ----------------
+  // Play steps a window of five Games (1960-1976, 1964-1980, ...) through the selected sport's season.
+  // Two markers track the average athlete at those Games and the sport's average, each leaving a trail,
+  // so the reader can watch a sport's body pull away from the norm. The per-Games data loads on first use.
+  const SPAN = 5;
+  const anim = { on: false, frame: 0, timer: null, data: null, dots: null };
+  const animG = svg.append("g").attr("class", "anim");
+  const windowLabel = svg.append("text").attr("class", "window-label")
+    .attr("x", BW - BM.r - 8).attr("y", BM.t + 34).attr("text-anchor", "end");
+  const seasonGames = () => anim.data.games.map((g, i) => ({ ...g, i }))
+    .filter(g => g.season === sports[state.sport].season);
+  const windows = () => { const gs = seasonGames(); return d3.range(0, gs.length - SPAN + 1).map(k => gs.slice(k, k + SPAN)); };
+  const currentWindow = () => windows()[anim.frame] ?? [];
+  const winText = w => `${w[0].year}–${w.at(-1).year}`;
+
+  async function loadAnim() {
+    if (anim.data) return;
+    d3.select("#body-play").text("Loading…").property("disabled", true);
+    anim.data = await d3.json("data/body_years.json");
+    let seed2 = 11;
+    const rand2 = () => { seed2 = (seed2 * 16807) % 2147483647; return seed2 / 2147483647 - 0.5; };
+    anim.dots = [[], []];
+    anim.data.cells.forEach(([s, sex, med, h, w, n, g]) => {
+      for (let k = 0; k < n; k++) anim.dots[sex].push({ s, med, g, px: x(h + rand2()), py: y(w + rand2()) });
+    });
+    d3.select("#body-play").property("disabled", false);
+  }
+
+  // Average height and weight of the sport and of everyone, at the Games of one window.
+  function windowMeans(win) {
+    const ids = new Set(win.map(g => g.i));
+    const all = { n: 0, h: 0, w: 0 }, sp = { n: 0, h: 0, w: 0 };
+    for (const [s, sex, med, h, w, n, g] of anim.data.cells) {
+      if (sex !== state.sex || !ids.has(g) || (state.medalOnly && !med)) continue;
+      all.n += n; all.h += h * n; all.w += w * n;
+      if (s === state.sport) { sp.n += n; sp.h += h * n; sp.w += w * n; }
+    }
+    const mean = a => (a.n ? { n: a.n, h: a.h / a.n, w: a.w / a.n } : null);
+    return { all: mean(all), sport: mean(sp) };
+  }
+
+  function drawAnim() {
+    const slider = d3.select("#body-frame");
+    d3.select("#body-all").attr("hidden", anim.on ? null : true);
+    centroidG.attr("opacity", anim.on ? 0.15 : 1).style("pointer-events", anim.on ? "none" : null);
+    if (!anim.on) {
+      animG.selectAll("*").remove();
+      windowLabel.text("");
+      slider.attr("hidden", true);
+      d3.select("#body-window-text").text("");
+      return;
+    }
+    const ws = windows();
+    anim.frame = Math.min(anim.frame, ws.length - 1);
+    slider.attr("hidden", null).attr("max", ws.length - 1).property("value", anim.frame);
+    const means = ws.slice(0, anim.frame + 1).map(windowMeans);
+    const color = SEASON_COLOR[sports[state.sport].season];
+    const trail = (key) => means.map(m => m[key]).filter(Boolean);
+    const line = d3.line().x(d => x(d.h)).y(d => y(d.w));
+    const tracks = [
+      { key: "all", pts: trail("all"), color: "#6b6b70", label: `Average ${sports[state.sport].season.toLowerCase()} Olympian` },
+      { key: "sport", pts: trail("sport"), color, label: sports[state.sport].name },
+    ].filter(t => t.pts.length);
+    animG.selectAll("path.trail").data(tracks, d => d.key).join("path").attr("class", "trail")
+      .attr("stroke", d => d.color).attr("d", d => line(d.pts));
+    animG.selectAll("g.track").data(tracks, d => d.key).join(enter => {
+      const g = enter.append("g").attr("class", "track");
+      g.append("circle"); g.append("text");
+      return g;
+    })
+      .call(g => g.select("circle").attr("fill", d => d.color).attr("r", d => (d.key === "sport" ? 8 : 6)))
+      .call(g => g.select("text").attr("fill", d => d.color).attr("x", 11).attr("dy", "0.32em").text(d => d.label))
+      .transition().duration(500)
+      .attr("transform", d => `translate(${x(d.pts.at(-1).h)},${y(d.pts.at(-1).w)})`);
+    animG.selectAll("circle.past").data(tracks.flatMap(t => t.pts.slice(0, -1).map((p, i) => ({ ...p, color: t.color, key: `${t.key}${i}` }))), d => d.key)
+      .join("circle").attr("class", "past").attr("r", 3.6).attr("fill", d => d.color)
+      .attr("cx", d => x(d.h)).attr("cy", d => y(d.w));
+    animG.selectAll("g.track").raise();
+    const win = ws[anim.frame];
+    windowLabel.text(winText(win));
+    const now = means.at(-1), first = windowMeans(ws[0]);
+    const gap = m => (m.sport && m.all ? m.sport.h - m.all.h : null);
+    const g0 = gap(first), g1 = gap(now);
+    const who = state.sex ? "men" : "women";
+    d3.select("#body-window-text").html(now.sport
+      ? `<b>${winText(win)}</b>: ${sports[state.sport].name} ${who} averaged <b>${now.sport.h.toFixed(0)} cm</b> and ` +
+        `<b>${now.sport.w.toFixed(0)} kg</b>, against ${now.all.h.toFixed(0)} cm and ${now.all.w.toFixed(0)} kg for all ` +
+        `${sports[state.sport].season.toLowerCase()} Olympians. ` +
+        (g0 != null && anim.frame > 0
+          ? `The height gap went from ${d3.format("+.1f")(g0)} cm in ${winText(ws[0])} to <b>${d3.format("+.1f")(g1)} cm</b>.`
+          : "")
+      : `<b>${winText(win)}</b>: no measured ${sports[state.sport].name.toLowerCase()} ${who} at these Games.`);
+  }
+
+  function stopTimer() {
+    if (anim.timer) { anim.timer.stop(); anim.timer = null; }
+    d3.select("#body-play").text(anim.on && anim.frame >= windows().length - 1 ? "▶ Play again" : "▶ Play through time");
+  }
+  d3.select("#body-play").on("click", async () => {
+    if (anim.timer) { stopTimer(); return; }  // pause
+    await loadAnim();
+    if (!anim.on || anim.frame >= windows().length - 1) anim.frame = 0;
+    anim.on = true;
+    update();
+    d3.select("#body-play").text("❚❚ Pause");
+    anim.timer = d3.interval(() => {
+      if (anim.frame >= windows().length - 1) { stopTimer(); return; }
+      anim.frame += 1;
+      update();
+    }, 1400);
+  });
+  d3.select("#body-frame").on("input", function () {
+    stopTimer();
+    anim.frame = +this.value;
+    update();
+  });
+  d3.select("#body-all").on("click", () => { anim.on = false; stopTimer(); update(); });
 
   const select = d3.select("#sport-select").on("change", function () { state.sport = +this.value; update(); });
   const markSex = segButtons("#bodies [data-sex]", "sex", v => { state.sex = +v; update(); });
@@ -634,6 +755,7 @@ function bodyChart(bodies) {
 
     trend(sel);
     placeYou();
+    drawAnim();
   }
 
   // "Where would you fit?": the reader's own height and weight, matched to the nearest sport average.

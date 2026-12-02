@@ -7,9 +7,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap">
-  <link rel="stylesheet" href="style.css?v=20261202k">
-  <link rel="stylesheet" href="decor.css?v=20261202k">
-  <link rel="stylesheet" href="build4.css?v=20261202k">
+  <link rel="stylesheet" href="style.css?v=20261202l">
+  <link rel="stylesheet" href="decor.css?v=20261202l">
+  <link rel="stylesheet" href="build4.css?v=20261202l">
 </head>
 <body>
   <nav class="topbar" id="topbar" aria-label="Chapters">
@@ -17,10 +17,8 @@
       <a class="tb-title" href="#top">120 Years of the Olympics</a>
       <a href="#spread" data-sec="spread"><b>1</b> Countries</a>
       <a href="#growth" data-sec="growth"><b>2</b> Participation</a>
-      <a href="#bodies" data-sec="bodies"><b>3</b> Body types</a>
-      <a href="#ages" data-sec="ages"><b>4</b> Ages</a>
-      <a href="#winrate" data-sec="winrate"><b>5</b> Winrate</a>
-      <a href="#takeaways" data-sec="takeaways"><b>6</b> Takeaways</a>
+      <a href="#bodies" data-sec="bodies"><b>3</b> Traits</a>
+      <a href="#takeaways" data-sec="takeaways"><b>4</b> Takeaways</a>
     </div>
     <div class="progress"><i id="progress"></i></div>
   </nav>
@@ -40,10 +38,8 @@
         <nav class="toc" aria-label="Sections">
           <a href="#spread"><b>1</b> Countries</a>
           <a href="#growth"><b>2</b> Participation</a>
-          <a href="#bodies"><b>3</b> Body types</a>
-          <a href="#ages"><b>4</b> Ages</a>
-          <a href="#winrate"><b>5</b> Winrate</a>
-          <a href="#takeaways"><b>6</b> Takeaways</a>
+          <a href="#bodies"><b>3</b> Traits</a>
+          <a href="#takeaways"><b>4</b> Takeaways</a>
         </nav>
       </div>
 
@@ -307,8 +303,9 @@
     </section>
 
     <section class="viz" id="bodies" data-num="03">
-      <p class="part">Part 3 · Body types</p>
-      <h2>Every sport has its own body</h2>
+      <p class="part">Part 3 · Traits</p>
+      <h2>What does a winner look like?</h2>
+      <h3 class="sub-title">Every sport has its own body</h3>
       <p class="story">With 200 countries chasing the same medals, being fit is no longer enough. Each sport has
         optimized for the body that wins it, and the gaps keep growing: men's basketball players are 18 cm taller than
         in 1936, while women gymnasts got shorter.</p>
@@ -360,7 +357,14 @@
           <select id="sport-select" aria-label="Sport"></select>
           <div class="seg"><label><input type="checkbox" id="medal-only"> Medalists only</label></div>
         </div>
-        <p class="note">Circles mark each sport's average. Hover one for its numbers, click it to pick that sport.</p>
+        <p class="note">Circles mark each sport's average. Hover one for its numbers, click it to pick that sport.
+          Press Play to step through the Games five at a time and watch the selected sport pull away from the average athlete.</p>
+        <div class="controls body-anim">
+          <button type="button" id="body-play" class="play-btn">▶ Play through time</button>
+          <input type="range" id="body-frame" min="0" max="10" step="1" value="0" aria-label="Window of five Games" hidden>
+          <button type="button" id="body-all" class="link" hidden>Show all years again</button>
+        </div>
+        <p class="readout" id="body-window-text"></p>
         <div class="body-wrap">
           <div class="chart" id="body-chart"></div>
           <div class="side">
@@ -370,11 +374,9 @@
           </div>
         </div>
       </div>
-    </section>
 
-    <section class="viz" id="ages" data-num="04">
-      <p class="part">Part 4 · Ages</p>
-      <h2>How old is an Olympian?</h2>
+      <div class="subviz" id="ages">
+      <h3 class="sub-title">How old is an Olympian?</h3>
       <p class="story">Careers were optimized too. For most of the 20th century the Games got younger.<sup class="fn"><a href="#fn7" id="fnref7" aria-label="Footnote 7">*7</a></sup> The average Summer Olympian was almost 28 in
         1920 and under 24&frac12; by 1980. Then the trend turned: once professionals were let in from 1988, athletes could
         make a living from sport and stay in it longer. By Rio the average was back above 26. Some sports swung much
@@ -402,11 +404,10 @@
       </div>
       <div class="chart" id="age-chart"></div>
       <p class="readout" id="age-readout"></p>
-    </section>
+      </div>
 
-    <section class="viz wr-explorer" id="winrate" data-num="05">
-      <p class="part">Part 5 · Winrate</p>
-      <h2>What does a winner look like?</h2>
+      <div class="subviz wr-explorer" id="winrate">
+      <h3 class="sub-title">Which traits pay off?</h3>
       <p class="story">Everyone at the Olympics is elite, but some traits still pay off. This chart takes every entry
         since 1896 (one athlete in one event) and asks how often it ended with a medal, grouped by height, weight, build
         or age: medal-winning entries divided by all entries. (Part 1 does the same for countries.) A flat line means the trait doesn't matter. A steep one shows what a sport has been selecting for.
@@ -482,9 +483,10 @@
           <button type="button" id="wr-more" class="more">View all sports</button>
         </div>
       </div>
+      </div>
     </section>
 
-    <section class="viz" id="takeaways" data-num="06">
+    <section class="viz" id="takeaways" data-num="04">
       <figure class="finale-photo" aria-hidden="false">
         <img src="img/web/rio-fireworks.jpg" alt="Fireworks over the Maracanã stadium, Rio 2016 opening ceremony" loading="lazy">
         <figcaption>Rio 2016 opening ceremony. Photo: Olympics.com.</figcaption>
@@ -568,10 +570,10 @@
 
   <div id="tooltip" hidden></div>
 
-  <script type="module" src="decor.js?v=20261202k"></script>
-  <script type="module" src="main.js?v=20261202k"></script>
-  <script type="module" src="ages.js?v=20261202k"></script>
-  <script type="module" src="winter.js?v=20261202k"></script>
-  <script type="module" src="winrate.js?v=20261202k"></script>
+  <script type="module" src="decor.js?v=20261202l"></script>
+  <script type="module" src="main.js?v=20261202l"></script>
+  <script type="module" src="ages.js?v=20261202l"></script>
+  <script type="module" src="winter.js?v=20261202l"></script>
+  <script type="module" src="winrate.js?v=20261202l"></script>
 </body>
 </html>

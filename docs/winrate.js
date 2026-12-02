@@ -1,9 +1,9 @@
-// Part 5. Winrate: how often an entry (one athlete in one event) ended with a medal, by height,
+// Winrate (Part 1 countries, Part 3 traits): how often an entry (one athlete in one event) ended with a medal, by height,
 // weight, build, age or country, for all sports or one. Numeric traits are grouped into bins the
 // reader can resize; a shaded band shows how sure each bin's rate is, and bars underneath show how
 // many entries it rests on. Countries become a bubble chart of entries against winrate.
 import * as d3 from 'https://cdn.jsdelivr.net/npm/d3@7.9.0/+esm';
-import { SEASON_COLOR, hideTip, segButtons, showTip } from './common.js?v=20261202k';
+import { SEASON_COLOR, hideTip, segButtons, showTip } from './common.js?v=20261202l';
 
 const [wr, rio, winterData] = await Promise.all([
   d3.json('data/winrate.json'),
@@ -67,7 +67,7 @@ const COUNTRY_CAPTIONS = {
     'home teams when they hosted, such as Greece and Mexico, sit far below the line.',
 };
 
-// One explorer per section: Part 1 shows countries, Part 5 shows height, weight, BMI and age.
+// One explorer per section: Part 1 shows countries, Part 3 shows height, weight, BMI and age.
 // R is the section's selector; P prefixes the element ids inside it.
 function createWinrate({ root: R, prefix: P, attr, timeline = false }) {
   const state = {
