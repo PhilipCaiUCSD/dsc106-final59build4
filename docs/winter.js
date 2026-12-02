@@ -3,7 +3,7 @@
 // countries to their new positions, so the reader can follow Norway from the top of one chart
 // to the middle of the other.
 import * as d3 from 'https://cdn.jsdelivr.net/npm/d3@7.9.0/+esm';
-import { M, SEASON_COLOR, hideTip, segButtons, showTip } from './common.js?v=20261202y';
+import { M, SEASON_COLOR, hideTip, segButtons, showTip } from './common.js?v=20261202z';
 
 const [countries, rio] = await Promise.all([d3.json('data/winter.json'), d3.json('data/rio.json')]);
 // Only countries with at least one medal in these Games can be searched (they are the ones on the charts).

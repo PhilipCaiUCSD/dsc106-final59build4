@@ -2,7 +2,7 @@
 // weight, build, age or country, for all sports or one. Numeric traits are grouped into bins the
 // reader can resize, and bars underneath show how many entries each bin rests on. Countries become a bubble chart of entries against winrate.
 import * as d3 from 'https://cdn.jsdelivr.net/npm/d3@7.9.0/+esm';
-import { SEASON_COLOR, hideTip, segButtons, showTip } from './common.js?v=20261202y';
+import { SEASON_COLOR, hideTip, segButtons, showTip } from './common.js?v=20261202z';
 
 const [wr, rio, winterData] = await Promise.all([
   d3.json('data/winrate.json'),

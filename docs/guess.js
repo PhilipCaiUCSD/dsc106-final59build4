@@ -1,6 +1,6 @@
 import * as d3 from 'https://cdn.jsdelivr.net/npm/d3@7.9.0/+esm';
-import { SEASON_COLOR, W, annotate, drawY, fmtInt, fmtPct, frame, hideTip, showTip } from './common.js?v=20261202y';
-import { celebrate } from './decor.js?v=20261202y';
+import { SEASON_COLOR, W, annotate, drawY, fmtInt, fmtPct, frame, hideTip, showTip } from './common.js?v=20261202z';
+import { celebrate } from './decor.js?v=20261202z';
 
 // Guess-then-reveal interactions. Each one asks the reader to commit to a guess before the data
 // is shown, then records the guess so the takeaways can compare it with what really happened.
@@ -137,7 +137,7 @@ export function drawItChart(games) {
     const done = guess.every(d => d.v != null);
     hint.attr("opacity", guess.some(d => d.v != null) ? 0 : 1);
     reveal.property("disabled", !done);
-    status.text(done ? "Happy with it? You can keep adjusting." : guess.some(d => d.v != null) ? "Keep going all the way to 2016." : "");
+    status.text(done ? "You can keep adjusting." : guess.some(d => d.v != null) ? "Keep going all the way to 2016." : "");
   }
 
   f.svg.style("touch-action", "none")
