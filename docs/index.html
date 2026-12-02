@@ -7,9 +7,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap">
-  <link rel="stylesheet" href="style.css?v=20261202d">
-  <link rel="stylesheet" href="decor.css?v=20261202d">
-  <link rel="stylesheet" href="build4.css?v=20261202d">
+  <link rel="stylesheet" href="style.css?v=20261202e">
+  <link rel="stylesheet" href="decor.css?v=20261202e">
+  <link rel="stylesheet" href="build4.css?v=20261202e">
 </head>
 <body>
   <nav class="topbar" id="topbar" aria-label="Chapters">
@@ -112,11 +112,19 @@
     </section>
 
     <section class="viz" id="medals">
-      <h2>Who wins the medals</h2>
+      <h2>What happens when your rival stays home?</h2>
+      <figure class="lead-photo">
+        <img src="img/web/moscow-1980.jpg" alt="Wide view of the Lenin Stadium in Moscow during the 1980 opening ceremony, with a card display of the mascot Misha in the stands" loading="lazy">
+        <figcaption>Moscow, 1980: the opening ceremony at the Lenin Stadium, with more than 60 countries staying away.
+          <span>Vladimir Rodionov / RIA Novosti archive, CC BY-SA 3.0, via Wikimedia Commons.</span></figcaption>
+      </figure>
+      <p class="story">During the Cold War the medal table became a scoreboard between two state-run sport systems,
+        the United States and the Soviet Union. In 1980, after the Soviet invasion of Afghanistan, the United States led
+        a boycott of the Moscow Games, and more than 60 countries stayed home, among them West Germany, Japan and Canada.</p>
       <div class="guess" id="boycott">
         <p class="q"><span class="qnum">Guess 2 of 3</span>
-          The Soviet Union won 125 medals at Montreal 1976. In 1980 the United States led a boycott of the Moscow Games.
-          <b>How many medals do you think the Soviets won with the Americans gone?</b></p>
+          The Soviet Union won 125 medals at Montreal 1976.
+          <b>How many medals do you think the Soviets won at home in 1980, with the Americans gone?</b></p>
         <div class="slider-row">
           <input type="range" id="boycott-slider" min="50" max="300" value="125" aria-label="Soviet medals in 1980">
           <output id="boycott-out"></output>
@@ -128,16 +136,16 @@
         </div>
         <p class="result" id="boycott-result" hidden></p>
       </div>
-      <figure class="inline-photo">
-        <img src="img/web/moscow-1980.jpg" alt="Wide view of the Lenin Stadium in Moscow during the 1980 opening ceremony, with a card display of the mascot Misha in the stands" loading="lazy">
-        <figcaption>Moscow, 1980: the opening ceremony at the Lenin Stadium, with more than 60 countries staying away.
-          <span>Vladimir Rodionov / RIA Novosti archive, CC BY-SA 3.0, via Wikimedia Commons.</span></figcaption>
-      </figure>
-      <p class="story">The medal table is where countries keep score of how well their sport systems work. During the
-        Cold War it became a contest between two state-run medal machines. Raw counts are unfair across a century,
-        though: Rio handed out more than twice as many medals as Antwerp did in 1920. <b>Share of all medals</b>
-        compares countries on equal terms, and <b>Change since…</b> measures every country against the same Games.
-        Start with a story, or build your own.</p>
+      <h3 class="chart-title">Every country's medals since 1896</h3>
+      <p class="story">Follow any country through 120 years of medal tables. Start from a story, or build your own view:</p>
+      <ul class="how-to">
+        <li><b>Countries:</b> type a name in the search box to add a line (up to eight at once); click a name below the controls to remove it.</li>
+        <li><b>Summer or Winter</b>, and which of <b>gold, silver and bronze</b> count.</li>
+        <li><b>Medals</b> counts them. <b>Share of all medals</b> adjusts for Games that handed out more: Rio gave out more
+          than twice as many as Antwerp did in 1920. <b>Change since…</b> measures every country against the same Games
+          (hover to move it, click to lock it). <b>Rank</b> is the country's place in that Games' medal table.</li>
+        <li>Hover anywhere on the chart for that Games' numbers. Dotted lines mark boycotts and other turning points.</li>
+      </ul>
       <div class="controls">
         <span class="label">Stories:</span>
         <div class="seg" role="group" aria-label="Medal stories">
@@ -145,7 +153,7 @@
           <button data-preset="coldwar">The Cold War race</button>
           <button data-preset="hands">Medals change hands</button>
           <button data-preset="home">Home advantage</button>
-          <button data-preset="winter">Small countries, big winters</button>
+          <button data-preset="winter">Small countries, big winners</button>
         </div>
       </div>
       <div class="controls">
@@ -179,21 +187,29 @@
       <p class="story-caption" id="medal-caption"></p>
 
       <div class="subviz" id="winter">
-        <h3>Small countries, big winters</h3>
+        <h3>Small Countries, Big Winners</h3>
         <p class="story">In the Summer Games, a big population is a big advantage. The Winter Games reward a different
           kind of optimization: snow, mountains, and decades spent building a few sports. Norway, with fewer than
           5 million people, won <b>137</b> Winter medals from 1994 to 2014, close to the <b>150</b> won by the United States
-          with 63 times as many people. Austria, with 8 million, won 99, more than Italy (67) or France (59), each with about seven times as many people. Each flag is one
-          country; switch to the Summer Games to see the same countries look ordinary.</p>
+          with 63 times as many people: that is 28 medals per million Norwegians against half a medal per million Americans. Austria, with 8 million, won 99, more than Italy (67) or France (59), each with about seven times as many people. Each flag is one
+          country; switch to the Summer Games to see the same countries look ordinary, or find your own country.</p>
         <div class="controls">
           <div class="seg" role="group" aria-label="Season for the population chart">
             <button data-wseason="winter" class="on">Winter 1994–2014</button>
             <button data-wseason="summer">Summer 1996–2016</button>
           </div>
           <div class="seg" role="group" aria-label="Measure for the population chart">
-            <button data-wmeasure="total" class="on">Total medals</button>
-            <button data-wmeasure="percap">Medals per million people</button>
+            <button data-wmeasure="percap" class="on">Medals per million people</button>
+            <button data-wmeasure="total">Total medals</button>
           </div>
+        </div>
+        <div class="controls">
+          <form id="winter-search" class="search-form">
+            <input id="winter-country" list="winter-country-list" placeholder="Find your country…" aria-label="Country" autocomplete="off">
+            <datalist id="winter-country-list"></datalist>
+            <button type="submit">Find</button>
+          </form>
+          <div id="winter-chips" class="chips"></div>
         </div>
         <p class="note" id="winter-note"></p>
         <div class="chart" id="winter-chart"></div>
@@ -554,11 +570,11 @@
   <div id="tooltip" hidden></div>
 
   <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
-  <script src="decor.js?v=20261202d"></script>
-  <script src="guess.js?v=20261202d"></script>
-  <script src="main.js?v=20261202d"></script>
-  <script src="ages.js?v=20261202d"></script>
-  <script type="module" src="winter.js?v=20261202d"></script>
-  <script type="module" src="winrate.js?v=20261202d"></script>
+  <script src="decor.js?v=20261202e"></script>
+  <script src="guess.js?v=20261202e"></script>
+  <script src="main.js?v=20261202e"></script>
+  <script src="ages.js?v=20261202e"></script>
+  <script type="module" src="winter.js?v=20261202e"></script>
+  <script type="module" src="winrate.js?v=20261202e"></script>
 </body>
 </html>
