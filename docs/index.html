@@ -7,19 +7,19 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap">
-  <link rel="stylesheet" href="style.css?v=20261202c">
-  <link rel="stylesheet" href="decor.css?v=20261202c">
-  <link rel="stylesheet" href="build4.css?v=20261202c">
+  <link rel="stylesheet" href="style.css?v=20261202d">
+  <link rel="stylesheet" href="decor.css?v=20261202d">
+  <link rel="stylesheet" href="build4.css?v=20261202d">
 </head>
 <body>
   <nav class="topbar" id="topbar" aria-label="Chapters">
     <div class="topbar-inner">
       <a class="tb-title" href="#top">120 Years of the Olympics</a>
-      <a href="#spread" data-sec="spread"><b>1</b> Medals</a>
+      <a href="#spread" data-sec="spread"><b>1</b> Countries</a>
       <a href="#growth" data-sec="growth"><b>2</b> Participation</a>
       <a href="#bodies" data-sec="bodies"><b>3</b> Body types</a>
       <a href="#ages" data-sec="ages"><b>4</b> Ages</a>
-      <a href="#winrate" data-sec="winrate"><b>5</b> Win rate</a>
+      <a href="#winrate" data-sec="winrate"><b>5</b> Winrate</a>
       <a href="#takeaways" data-sec="takeaways"><b>6</b> Takeaways</a>
     </div>
     <div class="progress"><i id="progress"></i></div>
@@ -38,11 +38,11 @@
           <b>which countries win, what body each sport demands, how long careers last, and which traits pay off.</b></p>
         <p class="lede-sub">Before each chart you'll make a guess, then see the real answer. Each guess earns a gold, silver or bronze medal, or none if it is way off. Your haul is tallied at the end.</p>
         <nav class="toc" aria-label="Sections">
-          <a href="#spread"><b>1</b> Medals</a>
+          <a href="#spread"><b>1</b> Countries</a>
           <a href="#growth"><b>2</b> Participation</a>
           <a href="#bodies"><b>3</b> Body types</a>
           <a href="#ages"><b>4</b> Ages</a>
-          <a href="#winrate"><b>5</b> Win rate</a>
+          <a href="#winrate"><b>5</b> Winrate</a>
           <a href="#takeaways"><b>6</b> Takeaways</a>
         </nav>
       </div>
@@ -72,7 +72,7 @@
 
   <main>
     <section class="viz" id="spread" data-num="01">
-      <p class="part">Part 1 · Medals</p>
+      <p class="part">Part 1 · Countries</p>
       <h2>Who goes home with a medal?</h2>
       <div class="guess" id="unitguess">
         <p class="q"><span class="qnum">Guess 1 of 3</span>
@@ -198,6 +198,66 @@
         <p class="note" id="winter-note"></p>
         <div class="chart" id="winter-chart"></div>
         <p class="readout" id="winter-readout"></p>
+      </div>
+      <div class="subviz wr-explorer" id="wincountry">
+        <h3>Which countries turn entries into medals?</h3>
+        <p class="story">Medal counts reward countries that send big teams. A fairer test of a country's sport system is
+          its winrate: the share of its entries (one athlete in one event) that ended with a medal. Each flag is a
+          country, placed by how many entries it has sent since 1896 and how often they won. Individual events are shown
+          first; tick team events to add relays, doubles, boats and team games, where every member of a winning team
+          counts as a winning entry.</p>
+        <div class="controls">
+          <div class="seg" role="group" aria-label="Athletes">
+            <button data-wx="all" class="on">Everyone</button>
+            <button data-wx="0">Women</button>
+            <button data-wx="1">Men</button>
+          </div>
+          <div class="seg" role="group" aria-label="Event types">
+            <label><input type="checkbox" data-wt="0" checked> Individual events</label>
+            <label><input type="checkbox" data-wt="1"> Team events</label>
+          </div>
+        </div>
+        <div class="controls">
+          <form id="wc-sport-form" class="search-form">
+            <input id="wc-sport" list="wc-sport-list" placeholder="Search a sport…" aria-label="Sport" autocomplete="off">
+            <datalist id="wc-sport-list"></datalist>
+            <button type="submit">Filter</button>
+          </form>
+          <div id="wc-sport-chip" class="chips"></div>
+          <div class="seg" id="wc-min-wrap" role="group" aria-label="Minimum entries">
+            <span class="label">Entries:</span>
+            <button data-wmin="100">≥100</button>
+            <button data-wmin="500" class="on">≥500</button>
+            <button data-wmin="2000">≥2,000</button>
+            <button data-wmin="all">All</button>
+          </div>
+        </div>
+        <p class="note" id="wc-note"></p>
+        <div class="chart" id="wc-chart"></div>
+        <p class="story-caption" id="wc-caption"></p>
+        <div class="wr-panels">
+          <div class="panel" id="wc-perf">
+            <h3>Over- and underperformers</h3>
+            <p class="note" id="wc-perf-note"></p>
+            <div class="perf-cols">
+              <table class="perf over"><thead><tr><th>Overperformers</th><th>Winrate</th><th>Entries</th></tr></thead><tbody></tbody></table>
+              <table class="perf under"><thead><tr><th>Underperformers</th><th>Winrate</th><th>Entries</th></tr></thead><tbody></tbody></table>
+            </div>
+          </div>
+          <div class="panel">
+            <div class="panel-head">
+              <h3>Sport breakdown</h3>
+              <div class="seg small" role="group" aria-label="Sort sports">
+                <button data-wsort="entries" class="on">Most entries</button>
+                <button data-wsort="rate">Top winrate</button>
+                <button data-wsort="name">A–Z</button>
+              </div>
+            </div>
+            <p class="note">Click a sport to see its countries.</p>
+            <div id="wc-list" class="wr-list"></div>
+            <button type="button" id="wc-more" class="more">View all sports</button>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -343,17 +403,17 @@
       <p class="readout" id="age-readout"></p>
     </section>
 
-    <section class="viz" id="winrate" data-num="05">
-      <p class="part">Part 5 · Win rate</p>
+    <section class="viz wr-explorer" id="winrate" data-num="05">
+      <p class="part">Part 5 · Winrate</p>
       <h2>What does a winner look like?</h2>
       <p class="story">Everyone at the Olympics is elite, but some traits still pay off. This chart takes every entry
-        since 1896 (one athlete in one event) and asks how often it ended with a medal, grouped by height, weight, build,
-        age or country: medal-winning entries divided by all entries. A flat line means the trait doesn't matter. A steep one shows what a sport has been selecting for.
+        since 1896 (one athlete in one event) and asks how often it ended with a medal, grouped by height, weight, build
+        or age: medal-winning entries divided by all entries. (Part 1 does the same for countries.) A flat line means the trait doesn't matter. A steep one shows what a sport has been selecting for.
         Individual events are shown first; tick team events to add relays, doubles, boats and team games, where every
         member of a winning team counts as a winning entry.</p>
       <div class="controls">
         <span class="label">Try:</span>
-        <div class="seg wrap" role="group" aria-label="Win rate scenarios">
+        <div class="seg wrap" role="group" aria-label="Winrate scenarios">
           <button data-wp="swim">Tall swimmers</button>
           <button data-wp="gym">Small gymnasts</button>
           <button data-wp="cox">Rowing's coxswains</button>
@@ -363,8 +423,7 @@
       </div>
       <div class="controls">
         <div class="seg" role="group" aria-label="Attribute">
-          <button data-wa="country" class="on">Country</button>
-          <button data-wa="height">Height</button>
+          <button data-wa="height" class="on">Height</button>
           <button data-wa="weight">Weight</button>
           <button data-wa="bmi">Weight ÷ height² (BMI)</button>
           <button data-wa="age">Age</button>
@@ -387,8 +446,8 @@
           <button type="submit">Filter</button>
         </form>
         <div id="wr-sport-chip" class="chips"></div>
-        <label class="bin-ctl" id="wr-bin-wrap" hidden>Bin size <input type="range" id="wr-bin" min="1" max="10" step="1" value="4"> <output id="wr-bin-out"></output></label>
-        <div class="seg" id="wr-min-wrap" role="group" aria-label="Minimum entries">
+        <label class="bin-ctl" id="wr-bin-wrap">Bin size <input type="range" id="wr-bin" min="1" max="10" step="1" value="4"> <output id="wr-bin-out"></output></label>
+        <div class="seg" id="wr-min-wrap" role="group" aria-label="Minimum entries" hidden>
           <span class="label">Entries:</span>
           <button data-wmin="100">≥100</button>
           <button data-wmin="500" class="on">≥500</button>
@@ -404,8 +463,8 @@
           <h3>Over- and underperformers</h3>
           <p class="note" id="wr-perf-note"></p>
           <div class="perf-cols">
-            <table class="perf over"><thead><tr><th>Overperformers</th><th>Win rate</th><th>Entries</th></tr></thead><tbody></tbody></table>
-            <table class="perf under"><thead><tr><th>Underperformers</th><th>Win rate</th><th>Entries</th></tr></thead><tbody></tbody></table>
+            <table class="perf over"><thead><tr><th>Overperformers</th><th>Winrate</th><th>Entries</th></tr></thead><tbody></tbody></table>
+            <table class="perf under"><thead><tr><th>Underperformers</th><th>Winrate</th><th>Entries</th></tr></thead><tbody></tbody></table>
           </div>
         </div>
         <div class="panel" id="wr-breakdown">
@@ -413,7 +472,7 @@
             <h3>Sport breakdown</h3>
             <div class="seg small" role="group" aria-label="Sort sports">
               <button data-wsort="entries" class="on">Most entries</button>
-              <button data-wsort="rate">Top win rate</button>
+              <button data-wsort="rate">Top winrate</button>
               <button data-wsort="name">A–Z</button>
             </div>
           </div>
@@ -489,17 +548,17 @@
     Heights and weights are sparse before 1960, so the scatter plot starts in 1960 and the height trends only show Games with at least 10 measured athletes.
     Populations: <a href="https://data.worldbank.org/indicator/SP.POP.TOTL">World Bank</a>, 2010 (Taiwan: its statistics office).
     Flags: <a href="https://flagcdn.com">flagcdn.com</a> (public domain). Characters' heights and weights are approximate, from commonly listed figures for the characters or the actors who play them.
-    Win rates count every entry since 1896. Team events are those where one medal goes to several athletes of the same country; each member counts as a winning entry.
+    Winrates count every entry since 1896. Team events are those where one medal goes to several athletes of the same country; each member counts as a winning entry.
   </p></footer>
 
   <div id="tooltip" hidden></div>
 
   <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
-  <script src="decor.js?v=20261202c"></script>
-  <script src="guess.js?v=20261202c"></script>
-  <script src="main.js?v=20261202c"></script>
-  <script src="ages.js?v=20261202c"></script>
-  <script type="module" src="winter.js?v=20261202c"></script>
-  <script type="module" src="winrate.js?v=20261202c"></script>
+  <script src="decor.js?v=20261202d"></script>
+  <script src="guess.js?v=20261202d"></script>
+  <script src="main.js?v=20261202d"></script>
+  <script src="ages.js?v=20261202d"></script>
+  <script type="module" src="winter.js?v=20261202d"></script>
+  <script type="module" src="winrate.js?v=20261202d"></script>
 </body>
 </html>
