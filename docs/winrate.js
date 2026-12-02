@@ -3,7 +3,7 @@
 // reader can resize; a shaded band shows how sure each bin's rate is, and bars underneath show how
 // many entries it rests on. Countries become a bubble chart of entries against winrate.
 import * as d3 from 'https://cdn.jsdelivr.net/npm/d3@7.9.0/+esm';
-import { SEASON_COLOR, hideTip, segButtons, showTip } from './common.js?v=20261202l';
+import { SEASON_COLOR, hideTip, segButtons, showTip } from './common.js?v=20261202m';
 
 const [wr, rio, winterData] = await Promise.all([
   d3.json('data/winrate.json'),
@@ -12,6 +12,8 @@ const [wr, rio, winterData] = await Promise.all([
 ]);
 // Flag image for each team (today's flag, or a historical one for countries that no longer exist).
 const isoOf = new Map(Object.entries(wr.flags));
+// Square crops for flags whose emblem sits off-centre, so the round bubbles still show it.
+const ROUND = { 'x-urs': 'x-urs-round' };
 const sports = wr.sports;
 const sportByName = new Map(sports.map((s, i) => [s.name.toLowerCase(), i]));
 
@@ -481,7 +483,7 @@ function createWinrate({ root: R, prefix: P, attr, timeline = false }) {
             .attr('transform', (d) => `translate(${xC(d.n)},${yC(d.p)})`);
           g.append('circle').attr('class', 'bubble-bg');
           g.filter((d) => d.iso).append('image').attr('preserveAspectRatio', 'xMidYMid slice')
-            .attr('clip-path', `url(#${P}-flag-circle)`).attr('href', (d) => `img/web/flags/${d.iso}.png`);
+            .attr('clip-path', `url(#${P}-flag-circle)`).attr('href', (d) => `img/web/flags/${ROUND[d.iso] ?? d.iso}.png`);
           g.filter((d) => !d.iso).append('text').attr('class', 'bubble-code').attr('text-anchor', 'middle').attr('dy', '0.32em')
             .text((d) => d.noc);
           g.append('circle').attr('class', 'bubble-ring');
