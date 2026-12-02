@@ -53,18 +53,17 @@ const PRESETS = {
     caption: 'Across all sports the chance of a medal climbs through the early 20s and levels off from about 26 to 30, ' +
       'when athletes have years of training behind them. Teenagers win least, at about 9%.',
   },
-  nations: {
-    sport: null, attr: 'country', who: 'all', min: 2,
-    caption: 'The Soviet Union turned 44% of its entries into medals and East Germany 38%, nearly three times the ' +
-      '15% average: both ran state sports systems built to win. The United States, with by far the most entries, still ' +
-      'converted 31%. Countries that sent big home teams when they hosted, such as Greece and Mexico, sit far below the line.',
-  },
 };
 
+// Shown under the default view: every country, all sports, everyone.
+const COUNTRY_CAPTION = 'The Soviet Union turned 44% of its entries into medals and East Germany 38%, nearly three times the ' +
+      '15% average: both ran state sports systems built to win. The United States, with by far the most entries, still ' +
+      'converted 31%. Countries that sent big home teams when they hosted, such as Greece and Mexico, sit far below the line.';
+
 const state = {
-  attr: 'height', who: 'all', sport: null, preset: null,
+  attr: 'country', who: 'all', sport: null, preset: null,
   bins: Object.fromEntries(Object.entries(ATTRS).map(([k, a]) => [k, a.bin[3]])),
-  minIx: 1, sort: 'entries', showAll: false,
+  minIx: 2, sort: 'entries', showAll: false,
 };
 const MINS = { all: [100, 500, 2000], sport: [20, 50, 200] };
 const minEntries = () => (state.minIx === 3 ? 1 : MINS[state.sport == null ? 'all' : 'sport'][state.minIx]);
@@ -207,7 +206,8 @@ function update(dur = 600) {
   markPreset(state.preset ?? '');
   markMin(state.minIx === 3 ? 'all' : ['100', '500', '2000'][state.minIx]);
   d3.select('#winrate [data-wx="split"]').property('disabled', state.attr === 'country');
-  d3.select('#wr-caption').text(state.preset ? PRESETS[state.preset].caption : '');
+  d3.select('#wr-caption').text(state.preset ? PRESETS[state.preset].caption
+    : state.attr === 'country' && state.sport == null && state.who === 'all' ? COUNTRY_CAPTION : '');
   // The sport chip doubles as the way back to all sports.
   d3.select('#wr-sport-chip').selectAll('button.chip').data(state.sport == null ? [] : [state.sport]).join('button')
     .attr('class', 'chip').attr('title', 'Back to all sports')
@@ -318,7 +318,7 @@ function drawCurve(dur) {
       showTip(event, `<div class="dim">${a.name[0].toUpperCase() + a.name.slice(1)} ${rangeText(at[0])}, ${whereText()}</div>` +
         at.map((d) => `<div><span style="color:${d.series.color}">●</span> ${data.length > 1 ? d.series.label + ': ' : ''}` +
           (d.ok ? `<b>${fmtP(d.p)}</b> won a medal <span class="dim">(likely ${fmtP(d.ciLo)}–${fmtP(d.ciHi)})</span>
-            <div class="dim">${fmtN(d.m)} medals from ${fmtN(d.n)} entries</div>`
+            <div class="dim">${fmtN(d.m)} of ${fmtN(d.n)} entries won a medal</div>`
             : `<span class="dim">only ${fmtN(d.n)} entries, too few to show</span>`) + '</div>').join(''));
     });
 
@@ -398,7 +398,7 @@ function drawCountries(dur) {
     )
     .on('mousemove', (event, d) => showTip(event, `<b>${d.name}</b>
       <div><b>${fmtP(d.p)}</b> of entries won a medal <span class="dim">(likely ${fmtP(d.ciLo)}–${fmtP(d.ciHi)})</span></div>
-      <div class="dim">${fmtN(d.m)} medals from ${fmtN(d.n)} entries ${whereText()}</div>`))
+      <div class="dim">${fmtN(d.m)} of ${fmtN(d.n)} entries won a medal ${whereText()}</div>`))
     .on('mouseleave', hideTip)
     .call((g) => g.selectAll('circle.bubble-bg, circle.bubble-ring').attr('r', (d) => r(d.m)))
     .call((g) => g.select('circle.bubble-ring').attr('stroke', (d) => (d.p >= avg ? '#2f9e44' : '#d6455d')))
@@ -413,7 +413,7 @@ function drawCountries(dur) {
 
   d3.select('#wr-note').text(
     `Each flag is a country with at least ${fmtN(minEntries())} entries ${whereText()}${sex == null ? '' : sex ? ' (men)' : ' (women)'}, ` +
-      'placed by how many entries it sent and how often they won. Bubble size is medals won; green rings beat the ' +
+      'placed by how many entries it sent and its win rate (entries that won a medal ÷ all entries). Bubble size is medal-winning entries; green rings beat the ' +
       `dashed average (${fmtP(avg)}), red ones fall short. Hover a flag for its numbers.`,
   );
   renderPerf(shown.map((d) => ({ label: d.name, iso: d.iso, p: d.p, n: d.n, diff: d.p - avg })),

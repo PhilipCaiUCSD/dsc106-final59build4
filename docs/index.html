@@ -7,9 +7,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap">
-  <link rel="stylesheet" href="style.css?v=20261202a">
-  <link rel="stylesheet" href="decor.css?v=20261202a">
-  <link rel="stylesheet" href="build4.css?v=20261202a">
+  <link rel="stylesheet" href="style.css?v=20261202b">
+  <link rel="stylesheet" href="decor.css?v=20261202b">
+  <link rel="stylesheet" href="build4.css?v=20261202b">
 </head>
 <body>
   <nav class="topbar" id="topbar" aria-label="Chapters">
@@ -348,7 +348,7 @@
       <h2>What does a winner look like?</h2>
       <p class="story">Everyone at the Olympics is elite, but some traits still pay off. This chart takes every entry
         since 1896 (one athlete in one event) and asks how often it ended with a medal, grouped by height, weight, build,
-        age or country. A flat line means the trait doesn't matter. A steep one shows what a sport has been selecting for.</p>
+        age or country: medal-winning entries divided by all entries. A flat line means the trait doesn't matter. A steep one shows what a sport has been selecting for.</p>
       <div class="controls">
         <span class="label">Try:</span>
         <div class="seg wrap" role="group" aria-label="Win rate scenarios">
@@ -357,16 +357,15 @@
           <button data-wp="cox">Rowing's coxswains</button>
           <button data-wp="hoops">Basketball height</button>
           <button data-wp="age">Peak age</button>
-          <button data-wp="nations">Best countries</button>
         </div>
       </div>
       <div class="controls">
         <div class="seg" role="group" aria-label="Attribute">
-          <button data-wa="height" class="on">Height</button>
+          <button data-wa="country" class="on">Country</button>
+          <button data-wa="height">Height</button>
           <button data-wa="weight">Weight</button>
           <button data-wa="bmi">Weight ÷ height² (BMI)</button>
           <button data-wa="age">Age</button>
-          <button data-wa="country">Country</button>
         </div>
         <div class="seg" role="group" aria-label="Athletes">
           <button data-wx="all" class="on">Everyone</button>
@@ -382,12 +381,12 @@
           <button type="submit">Filter</button>
         </form>
         <div id="wr-sport-chip" class="chips"></div>
-        <label class="bin-ctl" id="wr-bin-wrap">Bin size <input type="range" id="wr-bin" min="1" max="10" step="1" value="4"> <output id="wr-bin-out"></output></label>
-        <div class="seg" id="wr-min-wrap" role="group" aria-label="Minimum entries" hidden>
+        <label class="bin-ctl" id="wr-bin-wrap" hidden>Bin size <input type="range" id="wr-bin" min="1" max="10" step="1" value="4"> <output id="wr-bin-out"></output></label>
+        <div class="seg" id="wr-min-wrap" role="group" aria-label="Minimum entries">
           <span class="label">Entries:</span>
           <button data-wmin="100">≥100</button>
-          <button data-wmin="500" class="on">≥500</button>
-          <button data-wmin="2000">≥2,000</button>
+          <button data-wmin="500">≥500</button>
+          <button data-wmin="2000" class="on">≥2,000</button>
           <button data-wmin="all">All</button>
         </div>
       </div>
@@ -490,11 +489,11 @@
   <div id="tooltip" hidden></div>
 
   <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
-  <script src="decor.js?v=20261202a"></script>
-  <script src="guess.js?v=20261202a"></script>
-  <script src="main.js?v=20261202a"></script>
-  <script src="ages.js?v=20261202a"></script>
-  <script type="module" src="winter.js?v=20261202a"></script>
-  <script type="module" src="winrate.js?v=20261202a"></script>
+  <script src="decor.js?v=20261202b"></script>
+  <script src="guess.js?v=20261202b"></script>
+  <script src="main.js?v=20261202b"></script>
+  <script src="ages.js?v=20261202b"></script>
+  <script type="module" src="winter.js?v=20261202b"></script>
+  <script type="module" src="winrate.js?v=20261202b"></script>
 </body>
 </html>
