@@ -2,7 +2,7 @@
 // at each Games. Bars slide to their new place on every step: newcomers rise from below the chart and
 // countries that drop out slide away, while a counter shows how many countries took part.
 import * as d3 from 'https://cdn.jsdelivr.net/npm/d3@7.9.0/+esm';
-import { SEASON_COLOR, cityOf, fmtInt, segButtons } from './common.js?v=20261202p';
+import { SEASON_COLOR, cityOf, fmtInt, segButtons } from './common.js?v=20261202q';
 
 const data = await d3.json('data/participation.json');
 
@@ -10,7 +10,8 @@ const width = 940;
 const height = 470;
 const margin = { top: 34, right: 120, bottom: 16, left: 210 };
 const TOP = 10;
-const STEP = 1800;  // ms per Games while playing
+const STEP = 1800;        // ms per Games while playing
+const STEP_EARLY = 3000;  // slower before 1950, when the order changes most and the field is new
 const K = 8;        // in-between steps per Games, so overtakes happen gradually rather than all at once
 const state = { season: 'Summer', measure: 'entries', frame: 0, timer: null };
 
@@ -114,15 +115,19 @@ function play() {
   if (state.frame >= gamesOf().length - 1) state.frame = 0;
   d3.select('#race-play').text('❚❚ Pause');
   let k = 0;  // step between the current Games and the next
-  state.timer = d3.interval(() => {
+  // Each step schedules the next, so the pace can change: Games before 1950 get more time.
+  const tick = () => {
     const games = gamesOf();
     if (state.frame >= games.length - 1) { stop(); return; }
     k += 1;
     const a = games[state.frame], b = games[state.frame + 1];
+    const step = (b.year < 1950 ? STEP_EARLY : STEP) / K;
     if (k >= K) { k = 0; state.frame += 1; }
     // The label switches to the next Games as soon as the bars start moving toward it.
-    render(k === 0 ? ranked(b) : ranked(a, b, k / K), b, STEP / K);
-  }, STEP / K);
+    render(k === 0 ? ranked(b) : ranked(a, b, k / K), b, step);
+    state.timer = d3.timeout(tick, step);
+  };
+  state.timer = d3.timeout(tick, 0);
 }
 function stop() {
   if (state.timer) { state.timer.stop(); state.timer = null; }
