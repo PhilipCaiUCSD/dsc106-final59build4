@@ -7,9 +7,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap">
-  <link rel="stylesheet" href="style.css?v=20261202b">
-  <link rel="stylesheet" href="decor.css?v=20261202b">
-  <link rel="stylesheet" href="build4.css?v=20261202b">
+  <link rel="stylesheet" href="style.css?v=20261202c">
+  <link rel="stylesheet" href="decor.css?v=20261202c">
+  <link rel="stylesheet" href="build4.css?v=20261202c">
 </head>
 <body>
   <nav class="topbar" id="topbar" aria-label="Chapters">
@@ -348,7 +348,9 @@
       <h2>What does a winner look like?</h2>
       <p class="story">Everyone at the Olympics is elite, but some traits still pay off. This chart takes every entry
         since 1896 (one athlete in one event) and asks how often it ended with a medal, grouped by height, weight, build,
-        age or country: medal-winning entries divided by all entries. A flat line means the trait doesn't matter. A steep one shows what a sport has been selecting for.</p>
+        age or country: medal-winning entries divided by all entries. A flat line means the trait doesn't matter. A steep one shows what a sport has been selecting for.
+        Individual events are shown first; tick team events to add relays, doubles, boats and team games, where every
+        member of a winning team counts as a winning entry.</p>
       <div class="controls">
         <span class="label">Try:</span>
         <div class="seg wrap" role="group" aria-label="Win rate scenarios">
@@ -373,6 +375,10 @@
           <button data-wx="1">Men</button>
           <button data-wx="split">Women vs men</button>
         </div>
+        <div class="seg" role="group" aria-label="Event types">
+          <label><input type="checkbox" data-wt="0" checked> Individual events</label>
+          <label><input type="checkbox" data-wt="1"> Team events</label>
+        </div>
       </div>
       <div class="controls">
         <form id="wr-sport-form" class="search-form">
@@ -385,8 +391,8 @@
         <div class="seg" id="wr-min-wrap" role="group" aria-label="Minimum entries">
           <span class="label">Entries:</span>
           <button data-wmin="100">≥100</button>
-          <button data-wmin="500">≥500</button>
-          <button data-wmin="2000" class="on">≥2,000</button>
+          <button data-wmin="500" class="on">≥500</button>
+          <button data-wmin="2000">≥2,000</button>
           <button data-wmin="all">All</button>
         </div>
       </div>
@@ -461,8 +467,8 @@
           gymnasts went from about 160 cm in the 1950s to 152 to 155 cm since 1980.</li>
         <li><b>Careers got longer.</b> Olympians got younger until 1980, then older: women gymnasts averaged 16.3 in
           1980 and 20.3 in Rio, and the average Summer Olympian went from 24.5 to 26.4.</li>
-        <li><b>The right traits pay off.</b> Men's swimming entries from athletes 196 cm or taller ended with a medal about
-          1 time in 4; those from swimmers under 180 cm, about 1 time in 14.</li>
+        <li><b>The right traits pay off.</b> In individual swimming events, men 196 cm or taller won a medal in about
+          1 entry in 6; men under 180 cm, in about 1 in 22.</li>
       </ol>
     </section>
 
@@ -483,17 +489,17 @@
     Heights and weights are sparse before 1960, so the scatter plot starts in 1960 and the height trends only show Games with at least 10 measured athletes.
     Populations: <a href="https://data.worldbank.org/indicator/SP.POP.TOTL">World Bank</a>, 2010 (Taiwan: its statistics office).
     Flags: <a href="https://flagcdn.com">flagcdn.com</a> (public domain). Characters' heights and weights are approximate, from commonly listed figures for the characters or the actors who play them.
-    Win rates count every entry since 1896; a team medal counts for each member of the team.
+    Win rates count every entry since 1896. Team events are those where one medal goes to several athletes of the same country; each member counts as a winning entry.
   </p></footer>
 
   <div id="tooltip" hidden></div>
 
   <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
-  <script src="decor.js?v=20261202b"></script>
-  <script src="guess.js?v=20261202b"></script>
-  <script src="main.js?v=20261202b"></script>
-  <script src="ages.js?v=20261202b"></script>
-  <script type="module" src="winter.js?v=20261202b"></script>
-  <script type="module" src="winrate.js?v=20261202b"></script>
+  <script src="decor.js?v=20261202c"></script>
+  <script src="guess.js?v=20261202c"></script>
+  <script src="main.js?v=20261202c"></script>
+  <script src="ages.js?v=20261202c"></script>
+  <script type="module" src="winter.js?v=20261202c"></script>
+  <script type="module" src="winrate.js?v=20261202c"></script>
 </body>
 </html>

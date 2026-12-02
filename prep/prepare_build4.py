@@ -4,6 +4,7 @@ Inputs:  athlete_events.csv, noc_regions.csv (Kaggle "120 years of Olympic histo
          country-codes.csv  (github.com/datasets/country-codes: IOC -> ISO 3166 codes)
          pop2010.json       (World Bank SP.POP.TOTL, 2010)
 Usage:   python prep/prepare_build4.py <raw dir> <external dir>
+Cells in winrate.json are [sport, sex (1 = men), value, entries, medal-winning entries, team event (1/0)].
 Outputs: docs/data/rio.json      every country at Rio 2016, ordered by medal-table rank
          docs/data/winter.json   medals per country, Summer 1996-2016 vs Winter 1994-2014, with population
          docs/data/winrate.json  athlete entries and medals by sport, sex and height / weight / BMI / age / country
@@ -79,6 +80,12 @@ print("winter/summer countries:", len(winter_out))
 # because each member did win one. Art competitions are left out.
 e = ev[ev.Sport != "Art Competitions"].copy()
 e["won"] = e.Medal.notna().astype(int)
+# Team events: those where one medal is shared by several athletes of the same country
+# (relays, doubles, pairs, boats, team games). Classified per event from its medal rows.
+share = (e.dropna(subset=["Medal"]).groupby(["Games", "Event", "NOC", "Medal"]).size()
+         .groupby("Event").median())
+e["t"] = e.Event.isin(share[share > 1].index).astype(int)
+print("team events:", int((share > 1).sum()), "of", e.Event.nunique())
 e["sex"] = (e.Sex == "M").astype(int)
 sports = sorted(e.Sport.unique())
 six = {s: i for i, s in enumerate(sports)}
@@ -89,11 +96,11 @@ out = {"sports": [{"name": s, "season": e[e.Sport == s].Season.iloc[0]} for s in
 for key, (col, step) in attrs.items():
     d = e.dropna(subset=[col]).copy()
     d["v"] = (d[col] / step).round() * step
-    g = d.groupby(["s", "sex", "v"]).agg(n=("won", "size"), m=("won", "sum")).reset_index()
-    out["attrs"][key] = [[int(r.s), int(r.sex), float(r.v) if step < 1 else int(r.v), int(r.n), int(r.m)]
+    g = d.groupby(["s", "sex", "v", "t"]).agg(n=("won", "size"), m=("won", "sum")).reset_index()
+    out["attrs"][key] = [[int(r.s), int(r.sex), float(r.v) if step < 1 else int(r.v), int(r.n), int(r.m), int(r.t)]
                          for r in g.itertuples()]
-g = e.groupby(["s", "sex", "NOC"]).agg(n=("won", "size"), m=("won", "sum")).reset_index()
-out["attrs"]["country"] = [[int(r.s), int(r.sex), r.NOC, int(r.n), int(r.m)] for r in g.itertuples()]
+g = e.groupby(["s", "sex", "NOC", "t"]).agg(n=("won", "size"), m=("won", "sum")).reset_index()
+out["attrs"]["country"] = [[int(r.s), int(r.sex), r.NOC, int(r.n), int(r.m), int(r.t)] for r in g.itertuples()]
 out["countries"] = {n: names.get(n, n) for n in sorted(e.NOC.unique())}
 for k, v in out["attrs"].items():
     print("winrate", k, len(v), "cells")

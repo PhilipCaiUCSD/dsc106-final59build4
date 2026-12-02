@@ -28,42 +28,47 @@ const fmtN = d3.format(',');
 // Scenarios: interesting combinations, each with a caption written from the data.
 const PRESETS = {
   swim: {
-    sport: 'Swimming', attr: 'height', who: 'split',
-    caption: 'In swimming, height is close to destiny. Men under 180 cm won a medal in about 1 entry in 14; men ' +
-      '196 cm and taller, in about 1 in 4. Women climb the same way, a few centimetres lower. Longer arms move more water.',
+    sport: 'Swimming', attr: 'height', who: 'split', types: [0],
+    caption: 'In individual swimming events, height is close to destiny. Men under 180 cm won a medal in about 1 entry ' +
+      'in 22; men 196 cm and taller, in about 1 in 6. Women climb the same way, a few centimetres lower. Longer arms move more water.',
   },
   gym: {
-    sport: 'Gymnastics', attr: 'height', who: '0',
-    caption: "Women's gymnastics runs the other way. Gymnasts under 148 cm won medals about twice as often as those " +
-      '164 cm and up: a small, light body spins faster and lands more safely.',
+    sport: 'Gymnastics', attr: 'height', who: '0', types: [0],
+    caption: "Women's gymnastics runs the other way. In individual events, gymnasts under 148 cm won medals almost three " +
+      'times as often as those 164 cm and up (6% against 2%): a small, light body spins faster and lands more safely.',
   },
   cox: {
-    sport: 'Rowing', attr: 'weight', who: '1',
-    caption: "Rowing's lightest men, under 60 kg, win far more often than you'd expect. They are coxswains, who steer " +
-      "and call the stroke from the big boats. Among the rowers themselves, heavier is better: win rates climb from " +
-      'about 19% at 70 kg to more than 30% from 95 kg up.',
+    sport: 'Rowing', attr: 'weight', who: '1', types: [1],
+    caption: "Rowing's lightest men, under 60 kg, win 29% of the time. They are coxswains, who steer and call the stroke " +
+      'from the big boats. Among the rowers themselves, heavier is better: win rates climb from about 19% at 70 kg to ' +
+      '34% from 95 kg up.',
   },
   hoops: {
-    sport: 'Basketball', attr: 'height', who: 'split',
-    caption: 'Even among giants, height pays. Men 205 cm and taller won a medal in about a third of their entries; ' +
-      'men under 185 cm, about 1 in 6. (Every player on a medal-winning team counts as a winning entry.)',
+    sport: 'Basketball', attr: 'height', who: 'split', types: [1],
+    caption: 'Even among giants, height pays. Men 205 cm and taller won a medal in a third of their entries; men under ' +
+      '185 cm, in about 15%. (Every player on a medal-winning team counts as a winning entry.)',
   },
   age: {
-    sport: null, attr: 'age', who: 'split',
-    caption: 'Across all sports the chance of a medal climbs through the early 20s and levels off from about 26 to 30, ' +
-      'when athletes have years of training behind them. Teenagers win least, at about 9%.',
+    sport: null, attr: 'age', who: 'split', types: [0],
+    caption: 'In individual events, the chance of a medal doubles from the mid-teens (about 5%) to the late 20s (about 10%), ' +
+      'when athletes have years of training behind them, then eases off after 30.',
   },
 };
 
-// Shown under the default view: every country, all sports, everyone.
-const COUNTRY_CAPTION = 'The Soviet Union turned 44% of its entries into medals and East Germany 38%, nearly three times the ' +
-      '15% average: both ran state sports systems built to win. The United States, with by far the most entries, still ' +
-      'converted 31%. Countries that sent big home teams when they hosted, such as Greece and Mexico, sit far below the line.';
+// Shown under the default country view (all sports, everyone), for the event types ticked.
+const COUNTRY_CAPTIONS = {
+  0: 'In individual events, the Soviet Union turned 28% of its entries into medals and East Germany 23%, about three ' +
+    'times the 8% average: both ran state sports systems built to win. The United States, with by far the most entries, ' +
+    'converted 20%. Countries that sent big home teams when they hosted, such as Greece (6%) and Mexico (3%), sit far below the line.',
+  '0,1': 'Counting team events too, the Soviet Union turned 44% of its entries into medals and East Germany 38%, nearly ' +
+    'three times the 15% average. The United States, with by far the most entries, converted 31%. Countries that sent big ' +
+    'home teams when they hosted, such as Greece and Mexico, sit far below the line.',
+};
 
 const state = {
   attr: 'country', who: 'all', sport: null, preset: null,
   bins: Object.fromEntries(Object.entries(ATTRS).map(([k, a]) => [k, a.bin[3]])),
-  minIx: 2, sort: 'entries', showAll: false,
+  minIx: 1, sort: 'entries', showAll: false, types: new Set([0]),
 };
 const MINS = { all: [100, 500, 2000], sport: [20, 50, 200] };
 const minEntries = () => (state.minIx === 3 ? 1 : MINS[state.sport == null ? 'all' : 'sport'][state.minIx]);
@@ -111,7 +116,7 @@ const markWho = segButtons('#winrate [data-wx]', 'wx', (v) => { state.who = v; s
 const markPreset = segButtons('#winrate [data-wp]', 'wp', (v) => {
   const p = PRESETS[v];
   Object.assign(state, {
-    preset: v, attr: p.attr, who: p.who, minIx: p.min ?? state.minIx,
+    preset: v, attr: p.attr, who: p.who, minIx: p.min ?? state.minIx, types: new Set(p.types ?? [0, 1]),
     sport: p.sport == null ? null : sportByName.get(p.sport.toLowerCase()),
   });
   update();
@@ -139,7 +144,24 @@ const binInput = d3.select('#wr-bin').on('input', function () {
 });
 d3.select('#wr-more').on('click', () => { state.showAll = !state.showAll; renderBreakdown(); });
 
+// Event-type checkboxes. At least one stays ticked.
+const typeBoxes = d3.selectAll('#winrate [data-wt]').on('change', function () {
+  const t = +this.dataset.wt;
+  if (!this.checked && state.types.size === 1) { this.checked = true; return; }
+  this.checked ? state.types.add(t) : state.types.delete(t);
+  state.preset = null;
+  update();
+});
+const typesKey = () => [...state.types].sort().join(',');
+const typesText = () => (state.types.size === 2 ? '' : state.types.has(0) ? ' (individual events)' : ' (team events)');
+
 function pickSport(i) {
+  // A sport with nothing under the ticked event types (basketball, say, with only individual events)
+  // switches to the types it does have, rather than showing an empty chart.
+  if (i != null) {
+    const has = new Set(wr.attrs.country.filter((c) => c[0] === i).map((c) => c[5]));
+    if (![...state.types].some((t) => has.has(t))) state.types = has;
+  }
   state.sport = i;
   state.preset = null;
   update();
@@ -148,7 +170,8 @@ function pickSport(i) {
 // ---------------- Data ----------------
 const whoSex = () => (state.who === 'all' || state.who === 'split' ? null : +state.who);
 function filtered(attr, sex) {
-  return wr.attrs[attr].filter((c) => (state.sport == null || c[0] === state.sport) && (sex == null || c[1] === sex));
+  return wr.attrs[attr].filter((c) => state.types.has(c[5]) && (state.sport == null || c[0] === state.sport) &&
+    (sex == null || c[1] === sex));
 }
 
 // 95% Wilson interval for a proportion: stays inside 0-100% and behaves for small groups.
@@ -197,7 +220,7 @@ const rangeText = (d) => {
   const f = d3.format('.1~f');
   return last <= d.x0 ? `${f(d.x0)}${a.unit}` : `${f(d.x0)}–${f(last)}${a.unit}`;
 };
-const whereText = () => (state.sport == null ? 'across all sports' : `in ${sports[state.sport].name.toLowerCase()}`);
+const whereText = () => (state.sport == null ? 'across all sports' : `in ${sports[state.sport].name.toLowerCase()}`) + typesText();
 
 // ---------------- Render ----------------
 function update(dur = 600) {
@@ -206,8 +229,9 @@ function update(dur = 600) {
   markPreset(state.preset ?? '');
   markMin(state.minIx === 3 ? 'all' : ['100', '500', '2000'][state.minIx]);
   d3.select('#winrate [data-wx="split"]').property('disabled', state.attr === 'country');
+  typeBoxes.property('checked', function () { return state.types.has(+this.dataset.wt); });
   d3.select('#wr-caption').text(state.preset ? PRESETS[state.preset].caption
-    : state.attr === 'country' && state.sport == null && state.who === 'all' ? COUNTRY_CAPTION : '');
+    : state.attr === 'country' && state.sport == null && state.who === 'all' ? COUNTRY_CAPTIONS[typesKey()] ?? '' : '');
   // The sport chip doubles as the way back to all sports.
   d3.select('#wr-sport-chip').selectAll('button.chip').data(state.sport == null ? [] : [state.sport]).join('button')
     .attr('class', 'chip').attr('title', 'Back to all sports')
@@ -435,7 +459,7 @@ function renderPerf(cands, avgText, scope) {
 function renderBreakdown() {
   markSort(state.sort);
   const sex = whoSex();
-  const cells = wr.attrs.country.filter((c) => sex == null || c[1] === sex);
+  const cells = wr.attrs.country.filter((c) => state.types.has(c[5]) && (sex == null || c[1] === sex));
   const per = d3.rollups(cells, (v) => ({ n: d3.sum(v, (c) => c[3]), m: d3.sum(v, (c) => c[4]) }), (c) => c[0])
     .map(([s, d]) => ({ s, name: sports[s].name, season: sports[s].season, ...d, p: d.m / d.n }))
     .filter((d) => d.n >= 50);
