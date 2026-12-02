@@ -2,9 +2,18 @@
 // at each Games. Bars slide to their new place on every step: newcomers rise from below the chart and
 // countries that drop out slide away, while a counter shows how many countries took part.
 import * as d3 from 'https://cdn.jsdelivr.net/npm/d3@7.9.0/+esm';
-import { SEASON_COLOR, cityOf, fmtInt, segButtons } from './common.js?v=20261202x';
+import { SEASON_COLOR, cityOf, fmtInt, segButtons } from './common.js?v=20261202y';
 
 const data = await d3.json('data/participation.json');
+// The host country of every Games, highlighted in the race.
+const HOSTS = {
+  Summer: { 1896: 'GRE', 1900: 'FRA', 1904: 'USA', 1908: 'GBR', 1912: 'SWE', 1920: 'BEL', 1924: 'FRA', 1928: 'NED', 1932: 'USA',
+    1936: 'GER', 1948: 'GBR', 1952: 'FIN', 1956: 'AUS', 1960: 'ITA', 1964: 'JPN', 1968: 'MEX', 1972: 'FRG', 1976: 'CAN',
+    1980: 'URS', 1984: 'USA', 1988: 'KOR', 1992: 'ESP', 1996: 'USA', 2000: 'AUS', 2004: 'GRE', 2008: 'CHN', 2012: 'GBR', 2016: 'BRA' },
+  Winter: { 1924: 'FRA', 1928: 'SUI', 1932: 'USA', 1936: 'GER', 1948: 'SUI', 1952: 'NOR', 1956: 'ITA', 1960: 'USA', 1964: 'AUT',
+    1968: 'FRA', 1972: 'JPN', 1976: 'AUT', 1980: 'USA', 1984: 'YUG', 1988: 'CAN', 1992: 'FRA', 1994: 'NOR', 1998: 'JPN',
+    2002: 'USA', 2006: 'ITA', 2010: 'CAN', 2014: 'RUS' },
+};
 
 const width = 940;
 const height = 470;
@@ -29,6 +38,9 @@ const yearLabel = svg.append('text').attr('class', 'race-year').attr('text-ancho
   .attr('x', width - 12).attr('y', height - margin.bottom - 46);
 const countLabel = svg.append('text').attr('class', 'race-count').attr('text-anchor', 'end')
   .attr('x', width - 12).attr('y', height - margin.bottom - 18);
+svg.append('text').attr('class', 'race-host-note').attr('text-anchor', 'end')
+  .attr('x', width - 12).attr('y', height - 2)
+  .text('The host country of each Games is outlined in gold.');
 
 // Every Games of the chosen season, with its countries ranked by the chosen measure.
 const byGames = d3.group(data.rows, (r) => r[0]);
@@ -89,6 +101,7 @@ function render(top, g, dur) {
       .attr('transform', `translate(0,${enterY})`).attr('opacity', 0).remove(),
   )
     .call((b) => b.select('rect').attr('fill', (d) => color(d.noc)))
+    .classed('host', (d) => d.noc === HOSTS[state.season][g.year])
     .transition(t)
     .attr('opacity', 1)
     .attr('transform', (d) => `translate(0,${y(d.rank)})`)
@@ -96,7 +109,8 @@ function render(top, g, dur) {
     .call((tr) => tr.select('.race-value').attr('x', (d) => x(d.v) + 6));
   // The number jumps straight to the real count for the Games in the label (blank if the country
   // didn't take part), instead of counting through in-between values with the bar.
-  barsG.selectAll('g.race-bar:not(.leaving)').select('.race-value').text((d) => (d.actual ? fmtInt(d.actual) : ''));
+  barsG.selectAll('g.race-bar:not(.leaving)').select('.race-value').text((d) => (d.actual ? fmtInt(d.actual) : '') +
+    (d.actual && d.noc === HOSTS[state.season][g.year] ? ' · host' : ''));
 
   yearLabel.text(`${g.year}`).attr('fill', SEASON_COLOR[state.season]);
   countLabel.text(`${cityOf(g)} · ${g.countries} countries · ${fmtInt(g.athletes)} athletes`);

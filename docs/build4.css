@@ -183,3 +183,7 @@ footer ul.credits li b { color: #c3d0e3; }
 .subviz, .chart-title { border-top-color: var(--line); }
 .country-label { stroke: #fafaf8; }
 .search-note { margin: 0; font-size: 13px; flex-basis: 100%; }
+.race-bar.host rect { stroke: var(--gold, #c9a227); stroke-width: 3.5; opacity: 1; }
+.race-bar.host .race-name { font-weight: 800; }
+.race-bar.host .race-value { fill: #8c6d12; font-weight: 700; }
+.race-host-note { font-size: 11.5px; fill: var(--muted); }
