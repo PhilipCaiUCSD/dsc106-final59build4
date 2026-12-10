@@ -114,7 +114,9 @@ function render(top, g, dur) {
 
   yearLabel.text(`${g.year}`).attr('fill', SEASON_COLOR[state.season]);
   countLabel.text(`${cityOf(g)} · ${g.countries} countries · ${fmtInt(g.athletes)} athletes`);
-  const leader = top[0];
+  // The readout names the real leader of the Games in the label, not the in-between values the bars
+  // are animating through (pausing mid-move used to show counts like "(520.25)").
+  const leader = ranked(g)[0];
   d3.select('#race-readout').html(
     `<b>${cityOf(g)} ${g.year}:</b> ${g.countries} countries took part. ` +
       `${data.names[leader.noc]} had the most ${state.measure} (${fmtInt(leader.v)}).`,
